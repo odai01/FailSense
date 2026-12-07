@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-07T20:40:32.881812+00:00",
+  "device": "cuda",
+  "normalization_used": {
+    "mean": [
+      0.4914,
+      0.4822,
+      0.4465
+    ],
+    "std": [
+      0.2023,
+      0.1994,
+      0.201
+    ]
+  },
+  "split_seed": 42,
+  "num_validation_images": 2000,
+  "num_correct": 1858,
+  "clean_validation_top1_accuracy_percent": 92.9,
+  "note": "Evaluated ONLY the detector-validation image IDs on CLEAN (uncorrupted) images. detector-train and detector-test IDs, and all CIFAR-10-C data, were not touched by this script."
+}
