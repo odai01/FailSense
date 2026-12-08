@@ -1,0 +1,498 @@
+{
+  "timestamp_utc": "2026-12-08T18:11:27.001504+00:00",
+  "hardware": {
+    "python_version": "3.11.18",
+    "torch_version": "2.6.0+cu124",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "architecture_and_training": {
+    "layers": "Linear(64,400) -> ReLU -> Linear(400,400) -> ReLU (x3) -> Linear(400,1)",
+    "num_parameters": 507601,
+    "num_parameters_vs_model_a": "507601 vs Model A's 272,474 (1.86x larger)"
+  },
+  "training_result": {
+    "epochs_run": 24,
+    "max_epochs": 300,
+    "patience": 20,
+    "early_stopped": true,
+    "best_epoch": 4,
+    "best_val_loss": 0.1355757862329483,
+    "train_wall_time_seconds": 136.5354926586151,
+    "checkpoint_path": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/.runtime/checkpoints/confidnet_best.pt"
+  },
+  "hyperparameters": {
+    "max_epochs": 300,
+    "patience": 20,
+    "batch_size": 128,
+    "learning_rate": 0.0001,
+    "seed": 42,
+    "input_feature": "pooled_layer3",
+    "optimizer": "Adam",
+    "loss": "MSE (unweighted) between sigmoid(ConfidNet(x)) and TCP"
+  },
+  "tcp_target_verification": {
+    "tcp_in_valid_range": true,
+    "tcp_never_exceeds_mcp": true,
+    "tcp_equals_mcp_for_correct_predictions": true,
+    "num_correct_samples_checked": 63713
+  },
+  "reload_verification": {
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "deviations_from_original_paper": [
+    "No stage-2 fine-tuning / encoder duplication: Model A stays completely frozen throughout; ConfidNet trains as a standalone head on cached features (explicit instruction).",
+    "max_epochs=300 with patience=20 (early stopping on val MSE), vs. the original paper's fixed 500 epochs with no early stopping -- our own predeclared stopping rule.",
+    "Hidden width (400) kept fixed per the official repo's own convention across backbones, despite our 64-dim input being much smaller than VGG16's 512-dim -- this makes ConfidNet (507,601 params) larger than Model A itself (272,474 params)."
+  ],
+  "computational_costs": {
+    "training_wall_time_seconds": 136.5354926586151,
+    "cached_head_inference_seconds_for_12000_val_samples": 0.0023360252380371094,
+    "cached_head_inference_ms_per_sample": 0.00019466876983642578,
+    "end_to_end_inference_seconds_for_2000_val_samples": 9.614564418792725,
+    "end_to_end_inference_ms_per_sample": 4.807282209396362,
+    "note": "Cached-head = ConfidNet forward pass only, from already-extracted 64-dim features (what this evaluation uses). End-to-end = Model A's full frozen forward pass + GAP + ConfidNet, from raw images, measured once here for comparison -- NOT what any other part of this evaluation uses (everything else reuses the existing caches)."
+  },
+  "high_confidence_error_analysis": {
+    "threshold_mcp": 0.9,
+    "num_high_confidence_errors": 1989,
+    "num_high_confidence_errors_as_percent_of_all_failures": 42.737430167597765,
+    "per_method": {
+      "mcp": {
+        "mean_percentile_among_own_distribution": 50.91114043908161,
+        "median_percentile_among_own_distribution": 48.91666666666667,
+        "miss_rate_percent_at_95pct_coverage": 100.0
+      },
+      "entropy": {
+        "mean_percentile_among_own_distribution": 50.75009636333166,
+        "median_percentile_among_own_distribution": 48.791666666666664,
+        "miss_rate_percent_at_95pct_coverage": 100.0
+      },
+      "margin": {
+        "mean_percentile_among_own_distribution": 51.01460951902128,
+        "median_percentile_among_own_distribution": 48.95833333333333,
+        "miss_rate_percent_at_95pct_coverage": 100.0
+      },
+      "confusion": {
+        "mean_percentile_among_own_distribution": 59.8925171778113,
+        "median_percentile_among_own_distribution": 74.19166666666666,
+        "miss_rate_percent_at_95pct_coverage": 96.43036701860231
+      },
+      "confidnet": {
+        "mean_percentile_among_own_distribution": 45.45445785151668,
+        "median_percentile_among_own_distribution": 45.708333333333336,
+        "miss_rate_percent_at_95pct_coverage": 99.69834087481146
+      }
+    }
+  },
+  "split_isolation_reverified": true,
+  "results_files": {
+    "csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/confidnet/confidnet_results.csv",
+    "json": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/confidnet/confidnet_results.json",
+    "plots_dir": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/confidnet/plots"
+  },
+  "methodological_limitations": [
+    "ConfidNet's 508K parameters make it larger than Model A (272K) -- a consequence of the official repo's fixed 400-wide hidden layers applied to our much smaller 64-dim input, not a new design choice here.",
+    "No stage-2 encoder fine-tuning (explicit instruction) -- this is the 'selfconfid_classic' variant in the official repo's own terminology, not the fine-tuned 'selfconfid_cloning' variant.",
+    "High-confidence-error threshold (MCP>=0.9) is a predeclared, conventional choice, not tuned.",
+    "ConfidNet was trained on the SAME detector-train pool (clean + 3 training-exposure corruptions) as the SDN confusion-score normalization -- comparisons across methods use consistent data, but ConfidNet has strictly more information (a trained, task-specific head) than the training-free MCP/entropy/margin baselines, which is expected and appropriate for a learned-baseline comparison."
+  ],
+  "additional_diagnostics": {
+    "timestamp_utc": "2026-12-08T18:39:07.986077+00:00",
+    "requested_by": "review round 2",
+    "multi_coverage_hce_analysis": {
+      "threshold_mcp": 0.9,
+      "num_high_confidence_errors": 1989,
+      "num_high_confidence_errors_as_percent_of_all_failures": 42.737430167597765,
+      "hce_composition": {
+        "clean": 57,
+        "corrupted": 1932
+      },
+      "coverage_implementation_verification": {
+        "coverage_0.8": {
+          "n_accept": 9600,
+          "n_reject": 2400,
+          "sum_matches_n": true,
+          "count_matches_round(coverage*n)": true,
+          "accepted_min_confidence": 0.7411806583404541,
+          "rejected_max_confidence": 0.7409819960594177,
+          "ordering_consistent": true
+        },
+        "coverage_0.9": {
+          "n_accept": 10800,
+          "n_reject": 1200,
+          "sum_matches_n": true,
+          "count_matches_round(coverage*n)": true,
+          "accepted_min_confidence": 0.5807366967201233,
+          "rejected_max_confidence": 0.5806477069854736,
+          "ordering_consistent": true
+        },
+        "coverage_0.95": {
+          "n_accept": 11400,
+          "n_reject": 600,
+          "sum_matches_n": true,
+          "count_matches_round(coverage*n)": true,
+          "accepted_min_confidence": 0.49833205342292786,
+          "rejected_max_confidence": 0.49807700514793396,
+          "ordering_consistent": true
+        },
+        "coverage_0.99": {
+          "n_accept": 11880,
+          "n_reject": 120,
+          "sum_matches_n": true,
+          "count_matches_round(coverage*n)": true,
+          "accepted_min_confidence": 0.38044390082359314,
+          "rejected_max_confidence": 0.3803599774837494,
+          "ordering_consistent": true
+        }
+      },
+      "coverage_definition": "EXACT operational coverage: accept the top round(coverage*N) samples by each method's own confidence ranking (ties broken by stable sort). Differs by design from metrics.aurc's distinct-confidence-value grouping (used for order-invariant AURC integration); both are internally consistent, see accepted_mask_at_coverage()'s docstring.",
+      "rows": [
+        {
+          "method": "mcp",
+          "coverage": 0.8,
+          "n_total": 12000,
+          "n_accepted": 9600,
+          "n_rejected": 2400,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 20.71875,
+          "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+          "detection_rate_minus_random_baseline_pp": -19.999999999999996
+        },
+        {
+          "method": "mcp",
+          "coverage": 0.9,
+          "n_total": 12000,
+          "n_accepted": 10800,
+          "n_rejected": 1200,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 18.416666666666668,
+          "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+          "detection_rate_minus_random_baseline_pp": -9.999999999999998
+        },
+        {
+          "method": "mcp",
+          "coverage": 0.95,
+          "n_total": 12000,
+          "n_accepted": 11400,
+          "n_rejected": 600,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 17.44736842105263,
+          "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+          "detection_rate_minus_random_baseline_pp": -5.000000000000004
+        },
+        {
+          "method": "mcp",
+          "coverage": 0.99,
+          "n_total": 12000,
+          "n_accepted": 11880,
+          "n_rejected": 120,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 16.742424242424242,
+          "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+          "detection_rate_minus_random_baseline_pp": -1.0000000000000009
+        },
+        {
+          "method": "entropy",
+          "coverage": 0.8,
+          "n_total": 12000,
+          "n_accepted": 9600,
+          "n_rejected": 2400,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 20.71875,
+          "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+          "detection_rate_minus_random_baseline_pp": -19.999999999999996
+        },
+        {
+          "method": "entropy",
+          "coverage": 0.9,
+          "n_total": 12000,
+          "n_accepted": 10800,
+          "n_rejected": 1200,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 18.416666666666668,
+          "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+          "detection_rate_minus_random_baseline_pp": -9.999999999999998
+        },
+        {
+          "method": "entropy",
+          "coverage": 0.95,
+          "n_total": 12000,
+          "n_accepted": 11400,
+          "n_rejected": 600,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 17.44736842105263,
+          "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+          "detection_rate_minus_random_baseline_pp": -5.000000000000004
+        },
+        {
+          "method": "entropy",
+          "coverage": 0.99,
+          "n_total": 12000,
+          "n_accepted": 11880,
+          "n_rejected": 120,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 16.742424242424242,
+          "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+          "detection_rate_minus_random_baseline_pp": -1.0000000000000009
+        },
+        {
+          "method": "margin",
+          "coverage": 0.8,
+          "n_total": 12000,
+          "n_accepted": 9600,
+          "n_rejected": 2400,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 20.71875,
+          "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+          "detection_rate_minus_random_baseline_pp": -19.999999999999996
+        },
+        {
+          "method": "margin",
+          "coverage": 0.9,
+          "n_total": 12000,
+          "n_accepted": 10800,
+          "n_rejected": 1200,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 18.416666666666668,
+          "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+          "detection_rate_minus_random_baseline_pp": -9.999999999999998
+        },
+        {
+          "method": "margin",
+          "coverage": 0.95,
+          "n_total": 12000,
+          "n_accepted": 11400,
+          "n_rejected": 600,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 17.44736842105263,
+          "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+          "detection_rate_minus_random_baseline_pp": -5.000000000000004
+        },
+        {
+          "method": "margin",
+          "coverage": 0.99,
+          "n_total": 12000,
+          "n_accepted": 11880,
+          "n_rejected": 120,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 0,
+          "hce_accepted_count_missed": 1989,
+          "hce_detection_rate_percent": 0.0,
+          "hce_as_fraction_of_accepted_set_percent": 16.742424242424242,
+          "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+          "detection_rate_minus_random_baseline_pp": -1.0000000000000009
+        },
+        {
+          "method": "confusion",
+          "coverage": 0.8,
+          "n_total": 12000,
+          "n_accepted": 9600,
+          "n_rejected": 2400,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 403,
+          "hce_accepted_count_missed": 1586,
+          "hce_detection_rate_percent": 20.26143790849673,
+          "hce_as_fraction_of_accepted_set_percent": 16.520833333333332,
+          "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+          "detection_rate_minus_random_baseline_pp": 0.26143790849673465
+        },
+        {
+          "method": "confusion",
+          "coverage": 0.9,
+          "n_total": 12000,
+          "n_accepted": 10800,
+          "n_rejected": 1200,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 186,
+          "hce_accepted_count_missed": 1803,
+          "hce_detection_rate_percent": 9.351432880844646,
+          "hce_as_fraction_of_accepted_set_percent": 16.694444444444443,
+          "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+          "detection_rate_minus_random_baseline_pp": -0.6485671191553521
+        },
+        {
+          "method": "confusion",
+          "coverage": 0.95,
+          "n_total": 12000,
+          "n_accepted": 11400,
+          "n_rejected": 600,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 71,
+          "hce_accepted_count_missed": 1918,
+          "hce_detection_rate_percent": 3.5696329813976875,
+          "hce_as_fraction_of_accepted_set_percent": 16.82456140350877,
+          "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+          "detection_rate_minus_random_baseline_pp": -1.430367018602317
+        },
+        {
+          "method": "confusion",
+          "coverage": 0.99,
+          "n_total": 12000,
+          "n_accepted": 11880,
+          "n_rejected": 120,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 3,
+          "hce_accepted_count_missed": 1986,
+          "hce_detection_rate_percent": 0.15082956259426847,
+          "hce_as_fraction_of_accepted_set_percent": 16.717171717171716,
+          "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+          "detection_rate_minus_random_baseline_pp": -0.8491704374057324
+        },
+        {
+          "method": "confidnet",
+          "coverage": 0.8,
+          "n_total": 12000,
+          "n_accepted": 9600,
+          "n_rejected": 2400,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 109,
+          "hce_accepted_count_missed": 1880,
+          "hce_detection_rate_percent": 5.480140774258421,
+          "hce_as_fraction_of_accepted_set_percent": 19.583333333333332,
+          "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+          "detection_rate_minus_random_baseline_pp": -14.519859225741575
+        },
+        {
+          "method": "confidnet",
+          "coverage": 0.9,
+          "n_total": 12000,
+          "n_accepted": 10800,
+          "n_rejected": 1200,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 24,
+          "hce_accepted_count_missed": 1965,
+          "hce_detection_rate_percent": 1.2066365007541477,
+          "hce_as_fraction_of_accepted_set_percent": 18.194444444444443,
+          "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+          "detection_rate_minus_random_baseline_pp": -8.793363499245851
+        },
+        {
+          "method": "confidnet",
+          "coverage": 0.95,
+          "n_total": 12000,
+          "n_accepted": 11400,
+          "n_rejected": 600,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 6,
+          "hce_accepted_count_missed": 1983,
+          "hce_detection_rate_percent": 0.30165912518853694,
+          "hce_as_fraction_of_accepted_set_percent": 17.394736842105264,
+          "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+          "detection_rate_minus_random_baseline_pp": -4.698340874811468
+        },
+        {
+          "method": "confidnet",
+          "coverage": 0.99,
+          "n_total": 12000,
+          "n_accepted": 11880,
+          "n_rejected": 120,
+          "n_high_confidence_errors": 1989,
+          "hce_rejected_count": 2,
+          "hce_accepted_count_missed": 1987,
+          "hce_detection_rate_percent": 0.10055304172951232,
+          "hce_as_fraction_of_accepted_set_percent": 16.725589225589225,
+          "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+          "detection_rate_minus_random_baseline_pp": -0.8994469582704886
+        }
+      ],
+      "random_baseline_note": "Theoretical random-rejection reference: if a method rejected a uniformly random (1-coverage) fraction of ALL samples with zero actual signal, the EXPECTED fraction of the n_hce high-confidence-error samples caught would equal (1-coverage) exactly, i.e. 20%/10%/5%/1% at coverage 80%/90%/95%/99% respectively. SDN confusion detecting more HCEs than ConfidNet in absolute terms (round-2 report) does NOT by itself establish that either provides effective HCE detection -- both must be compared against this random baseline, not just against each other."
+    },
+    "timing_benchmark_proper": {
+      "timestamp_utc": "2026-12-08T18:39:07.973512+00:00",
+      "hardware": {
+        "python_version": "3.11.18",
+        "torch_version": "2.6.0+cu124",
+        "device": "cuda",
+        "gpu_name": "NVIDIA GeForce RTX 2080 Ti"
+      },
+      "protocol": {
+        "batch_size": 500,
+        "num_samples": 2000,
+        "warmup_repeats": 5,
+        "timed_repeats": 20,
+        "cuda_synchronize": true,
+        "sample_set": "detector-validation IDs (first 2000), identical for both configurations"
+      },
+      "model_a_alone": {
+        "repeats": 20,
+        "num_samples_per_repeat": 2000,
+        "total_seconds_mean": 0.03932426879182458,
+        "total_seconds_std": 0.0019444592244682382,
+        "total_seconds_min": 0.03849356388673186,
+        "total_seconds_max": 0.04510131198912859,
+        "ms_per_sample_mean": 0.01966213439591229,
+        "ms_per_sample_std": 0.0009722296122341191
+      },
+      "model_a_plus_confidnet": {
+        "repeats": 20,
+        "num_samples_per_repeat": 2000,
+        "total_seconds_mean": 0.03944141564425081,
+        "total_seconds_std": 0.00018791013704598763,
+        "total_seconds_min": 0.03906617593020201,
+        "total_seconds_max": 0.03994181007146835,
+        "ms_per_sample_mean": 0.019720707822125406,
+        "ms_per_sample_std": 9.395506852299382e-05
+      },
+      "cached_head_only": {
+        "repeats": 20,
+        "num_samples_per_repeat": 2000,
+        "total_seconds_mean": 0.0004668819485232234,
+        "total_seconds_std": 7.518982372963821e-06,
+        "total_seconds_min": 0.0004585087299346924,
+        "total_seconds_max": 0.00048482464626431465,
+        "ms_per_sample_mean": 0.0002334409742616117,
+        "ms_per_sample_std": 3.7594911864819107e-06
+      },
+      "confidnet_marginal_overhead_ms_per_sample": 5.857342621311615e-05,
+      "confidnet_marginal_overhead_percent_of_model_a": 0.2978996330392972,
+      "note_on_prior_single_shot_measurement": "The previous (round-1) end-to-end timing (9.6s / 2000 samples, 4.8ms/sample) was a single, un-warmed-up measurement in a fresh process and is superseded by this warmed-up, repeated, synchronized benchmark -- see model_a_alone / model_a_plus_confidnet above for the corrected steady-state figures.",
+      "CORRECTED_prose_value_ms_per_sample": 5.857e-05,
+      "review2_correction": {
+        "error_found": "The round-2 chat summary stated the marginal overhead as '~0.0586 ms/sample'. This was a prose transcription error (misplaced decimal converting scientific notation to decimal) -- the saved JSON field 'confidnet_marginal_overhead_ms_per_sample' was always correct at 0.00005857 ms/sample (~0.00006 ms/sample), a difference of three orders of magnitude from the erroneous prose figure.",
+        "delta_vs_measurement_noise": {
+          "delta_ms_per_sample": 5.857342621311615e-05,
+          "model_a_alone_run_to_run_std_ms_per_sample": 0.0009722296122341191,
+          "delta_as_fraction_of_model_a_std": 0.0602464947333977,
+          "interpretation": "The measured delta is only ~6% of Model A's OWN run-to-run standard deviation across the 20 repetitions -- i.e. it is an order of magnitude smaller than the natural measurement noise and is NOT statistically distinguishable from zero with this protocol. The honest conclusion is 'no measurable overhead at this batch size', not a precise non-zero estimate."
+        },
+        "batched_throughput_vs_single_image_latency": "This benchmark measured BATCHED THROUGHPUT (batch_size=500): fixed per-call/per-kernel-launch overhead is amortized across 500 images, so the reported ms/sample figures are NOT representative of single-image (batch_size=1), interactive/real-time latency, which would be dominated by fixed per-call overhead rather than compute and would show a proportionally LARGER (though still likely small in absolute terms) ConfidNet contribution. Single-image latency was never measured in this project and no claim is made about it here -- flagging the gap explicitly rather than extrapolating from the batched figures."
+      }
+    },
+    "note": "These diagnostics are additive; no retraining occurred, no hyperparameters changed, the original ConfidNet checkpoint and existing caches were reused read-only."
+  }
+}
