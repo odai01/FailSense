@@ -1,0 +1,475 @@
+{
+  "timestamp_utc": "2026-12-08T17:11:56.135897+00:00",
+  "purpose": "Diagnostic investigation of the SDN confusion score's AUROC inversion under corruption. Uses ONLY the existing detector_train/detector_val caches -- no new extraction, no retraining. Does NOT change failsense.baselines' canonical orientation or official results.",
+  "confusion_normalization": {
+    "mean": 2.609471154178574,
+    "std": 0.7421039398923946,
+    "fit_on": "detector_train (80,000 samples)"
+  },
+  "pools": {
+    "detector_train": {
+      "pool_name": "detector_train",
+      "num_records": 80000,
+      "overall": {
+        "n": 80000,
+        "accuracy_percent": 79.64125,
+        "probe1_accuracy_percent": 32.50125,
+        "probe2_accuracy_percent": 48.767500000000005,
+        "d1_disagreement": {
+          "correct": {
+            "n": 63713,
+            "mean": 1.4776875972747803,
+            "std": 0.33625325560569763,
+            "median": 1.5493215322494507
+          },
+          "incorrect": {
+            "n": 16287,
+            "mean": 1.375640630722046,
+            "std": 0.33501896262168884,
+            "median": 1.435032606124878
+          }
+        },
+        "d2_disagreement": {
+          "correct": {
+            "n": 63713,
+            "mean": 1.1315102577209473,
+            "std": 0.5100793242454529,
+            "median": 1.1685136556625366
+          },
+          "incorrect": {
+            "n": 16287,
+            "mean": 1.2348999977111816,
+            "std": 0.4235440790653229,
+            "median": 1.2903094291687012
+          }
+        },
+        "raw_confusion_sum": {
+          "correct": {
+            "n": 63713,
+            "mean": 2.6091978549957275,
+            "std": 0.7573927044868469,
+            "median": 2.670386791229248
+          },
+          "incorrect": {
+            "n": 16287,
+            "mean": 2.6105406284332275,
+            "std": 0.6789955496788025,
+            "median": 2.6959519386291504
+          }
+        },
+        "z_confusion": {
+          "correct": {
+            "n": 63713,
+            "mean": -0.00036829739110544324,
+            "std": 1.0206019878387451,
+            "median": 0.08208514750003815
+          },
+          "incorrect": {
+            "n": 16287,
+            "mean": 0.0014412084128707647,
+            "std": 0.9149601459503174,
+            "median": 0.11653469502925873
+          }
+        },
+        "probe1_agrees_with_final_rate_percent": {
+          "correct": 36.47450284871219,
+          "incorrect": 21.55707005587278
+        },
+        "probe2_agrees_with_final_rate_percent": {
+          "correct": 56.90989280052736,
+          "incorrect": 31.693989071038253
+        },
+        "pearson_corr_zconfusion_vs_mcp": {
+          "r": 0.15595349669456482,
+          "p_value": 0.0
+        },
+        "confusion_auroc_original_direction__DIAGNOSTIC": 0.49697065212111724,
+        "confusion_auroc_REVERSED_direction__DIAGNOSTIC_ONLY": 0.5030293478788828
+      },
+      "clean": {
+        "n": 5000,
+        "accuracy_percent": 92.30000000000001,
+        "probe1_accuracy_percent": 42.24,
+        "probe2_accuracy_percent": 64.44,
+        "d1_disagreement": {
+          "correct": {
+            "n": 4615,
+            "mean": 1.4724003076553345,
+            "std": 0.3108757436275482,
+            "median": 1.5245835781097412
+          },
+          "incorrect": {
+            "n": 385,
+            "mean": 1.356694221496582,
+            "std": 0.3160642087459564,
+            "median": 1.4023445844650269
+          }
+        },
+        "d2_disagreement": {
+          "correct": {
+            "n": 4615,
+            "mean": 1.0300251245498657,
+            "std": 0.5049695372581482,
+            "median": 1.033856749534607
+          },
+          "incorrect": {
+            "n": 385,
+            "mean": 1.1850780248641968,
+            "std": 0.3878116011619568,
+            "median": 1.2134478092193604
+          }
+        },
+        "raw_confusion_sum": {
+          "correct": {
+            "n": 4615,
+            "mean": 2.5024254322052,
+            "std": 0.746862530708313,
+            "median": 2.526939868927002
+          },
+          "incorrect": {
+            "n": 385,
+            "mean": 2.5417723655700684,
+            "std": 0.6560298800468445,
+            "median": 2.5762646198272705
+          }
+        },
+        "z_confusion": {
+          "correct": {
+            "n": 4615,
+            "mean": -0.14424626529216766,
+            "std": 1.006412386894226,
+            "median": -0.11121246963739395
+          },
+          "incorrect": {
+            "n": 385,
+            "mean": -0.09122544527053833,
+            "std": 0.8840135335922241,
+            "median": -0.04474637657403946
+          }
+        },
+        "probe1_agrees_with_final_rate_percent": {
+          "correct": 44.05200433369447,
+          "incorrect": 26.233766233766232
+        },
+        "probe2_agrees_with_final_rate_percent": {
+          "correct": 67.71397616468039,
+          "incorrect": 35.324675324675326
+        },
+        "pearson_corr_zconfusion_vs_mcp": {
+          "r": 0.0889066755771637,
+          "p_value": 3.0238495041245983e-10
+        },
+        "confusion_auroc_original_direction__DIAGNOSTIC": 0.5134223522955917,
+        "confusion_auroc_REVERSED_direction__DIAGNOSTIC_ONLY": 0.48657764770440826
+      },
+      "corrupted": {
+        "n": 75000,
+        "accuracy_percent": 78.79733333333333,
+        "probe1_accuracy_percent": 31.852000000000004,
+        "probe2_accuracy_percent": 47.72266666666667,
+        "d1_disagreement": {
+          "correct": {
+            "n": 59098,
+            "mean": 1.4781004190444946,
+            "std": 0.33815136551856995,
+            "median": 1.5511512756347656
+          },
+          "incorrect": {
+            "n": 15902,
+            "mean": 1.3760992288589478,
+            "std": 0.3354513645172119,
+            "median": 1.436099886894226
+          }
+        },
+        "d2_disagreement": {
+          "correct": {
+            "n": 59098,
+            "mean": 1.1394352912902832,
+            "std": 0.5096261501312256,
+            "median": 1.1783051490783691
+          },
+          "incorrect": {
+            "n": 15902,
+            "mean": 1.236106276512146,
+            "std": 0.42429935932159424,
+            "median": 1.2926886081695557
+          }
+        },
+        "raw_confusion_sum": {
+          "correct": {
+            "n": 59098,
+            "mean": 2.6175355911254883,
+            "std": 0.7575756907463074,
+            "median": 2.6823782920837402
+          },
+          "incorrect": {
+            "n": 15902,
+            "mean": 2.6122055053710938,
+            "std": 0.6794556379318237,
+            "median": 2.6975464820861816
+          }
+        },
+        "z_confusion": {
+          "correct": {
+            "n": 59098,
+            "mean": 0.01086722407490015,
+            "std": 1.0208483934402466,
+            "median": 0.09824410080909729
+          },
+          "incorrect": {
+            "n": 15902,
+            "mean": 0.00368474330753088,
+            "std": 0.915580153465271,
+            "median": 0.11868353188037872
+          }
+        },
+        "probe1_agrees_with_final_rate_percent": {
+          "correct": 35.88277099055806,
+          "incorrect": 21.44384354169287
+        },
+        "probe2_agrees_with_final_rate_percent": {
+          "correct": 56.06619513350706,
+          "incorrect": 31.60608728461829
+        },
+        "pearson_corr_zconfusion_vs_mcp": {
+          "r": 0.16258025169372559,
+          "p_value": 0.0
+        },
+        "confusion_auroc_original_direction__DIAGNOSTIC": 0.49407130459573706,
+        "confusion_auroc_REVERSED_direction__DIAGNOSTIC_ONLY": 0.505928695404263
+      }
+    },
+    "detector_val": {
+      "pool_name": "detector_val",
+      "num_records": 12000,
+      "overall": {
+        "n": 12000,
+        "accuracy_percent": 61.216666666666676,
+        "probe1_accuracy_percent": 18.875,
+        "probe2_accuracy_percent": 31.983333333333334,
+        "d1_disagreement": {
+          "correct": {
+            "n": 7346,
+            "mean": 1.451546549797058,
+            "std": 0.5081008076667786,
+            "median": 1.6285359859466553
+          },
+          "incorrect": {
+            "n": 4654,
+            "mean": 1.0174314975738525,
+            "std": 0.6453226208686829,
+            "median": 1.0690271854400635
+          }
+        },
+        "d2_disagreement": {
+          "correct": {
+            "n": 7346,
+            "mean": 1.1427950859069824,
+            "std": 0.5643316507339478,
+            "median": 1.2341738939285278
+          },
+          "incorrect": {
+            "n": 4654,
+            "mean": 0.9865115284919739,
+            "std": 0.4894053041934967,
+            "median": 0.9825291633605957
+          }
+        },
+        "raw_confusion_sum": {
+          "correct": {
+            "n": 7346,
+            "mean": 2.59434175491333,
+            "std": 0.9882866740226746,
+            "median": 2.8274340629577637
+          },
+          "incorrect": {
+            "n": 4654,
+            "mean": 2.0039427280426025,
+            "std": 1.0672852993011475,
+            "median": 2.028780937194824
+          }
+        },
+        "z_confusion": {
+          "correct": {
+            "n": 7346,
+            "mean": -0.020387189462780952,
+            "std": 1.3317362070083618,
+            "median": 0.29370933771133423
+          },
+          "incorrect": {
+            "n": 4654,
+            "mean": -0.8159613609313965,
+            "std": 1.4381885528564453,
+            "median": -0.7824916839599609
+          }
+        },
+        "probe1_agrees_with_final_rate_percent": {
+          "correct": 29.090661584535805,
+          "incorrect": 49.54877524709927
+        },
+        "probe2_agrees_with_final_rate_percent": {
+          "correct": 48.29839368363735,
+          "incorrect": 50.0
+        },
+        "pearson_corr_zconfusion_vs_mcp": {
+          "r": 0.08495310693979263,
+          "p_value": 1.141374101459428e-20
+        },
+        "confusion_auroc_original_direction__DIAGNOSTIC": 0.3418954575198919,
+        "confusion_auroc_REVERSED_direction__DIAGNOSTIC_ONLY": 0.6581045424801081
+      },
+      "clean": {
+        "n": 2000,
+        "accuracy_percent": 92.9,
+        "probe1_accuracy_percent": 44.45,
+        "probe2_accuracy_percent": 65.25,
+        "d1_disagreement": {
+          "correct": {
+            "n": 1858,
+            "mean": 1.4503955841064453,
+            "std": 0.321450799703598,
+            "median": 1.5098090171813965
+          },
+          "incorrect": {
+            "n": 142,
+            "mean": 1.3635138273239136,
+            "std": 0.2581520676612854,
+            "median": 1.3806945085525513
+          }
+        },
+        "d2_disagreement": {
+          "correct": {
+            "n": 1858,
+            "mean": 0.9968782067298889,
+            "std": 0.5060886740684509,
+            "median": 0.9803694486618042
+          },
+          "incorrect": {
+            "n": 142,
+            "mean": 1.1140450239181519,
+            "std": 0.38027068972587585,
+            "median": 1.1076202392578125
+          }
+        },
+        "raw_confusion_sum": {
+          "correct": {
+            "n": 1858,
+            "mean": 2.4472737312316895,
+            "std": 0.7571163773536682,
+            "median": 2.4653267860412598
+          },
+          "incorrect": {
+            "n": 142,
+            "mean": 2.4775588512420654,
+            "std": 0.5858396887779236,
+            "median": 2.470191478729248
+          }
+        },
+        "z_confusion": {
+          "correct": {
+            "n": 1858,
+            "mean": -0.21856413781642914,
+            "std": 1.0202295780181885,
+            "median": -0.19423717260360718
+          },
+          "incorrect": {
+            "n": 142,
+            "mean": -0.17775456607341766,
+            "std": 0.7894307971000671,
+            "median": -0.1876819133758545
+          }
+        },
+        "probe1_agrees_with_final_rate_percent": {
+          "correct": 46.178686759956946,
+          "incorrect": 26.056338028169012
+        },
+        "probe2_agrees_with_final_rate_percent": {
+          "correct": 68.40688912809473,
+          "incorrect": 42.25352112676056
+        },
+        "pearson_corr_zconfusion_vs_mcp": {
+          "r": 0.054321322590112686,
+          "p_value": 0.015115616843104362
+        },
+        "confusion_auroc_original_direction__DIAGNOSTIC": 0.5060416319228612,
+        "confusion_auroc_REVERSED_direction__DIAGNOSTIC_ONLY": 0.4939583680771388
+      },
+      "corrupted": {
+        "n": 10000,
+        "accuracy_percent": 54.879999999999995,
+        "probe1_accuracy_percent": 13.76,
+        "probe2_accuracy_percent": 25.330000000000002,
+        "d1_disagreement": {
+          "correct": {
+            "n": 5488,
+            "mean": 1.4519363641738892,
+            "std": 0.5573028922080994,
+            "median": 1.6801776885986328
+          },
+          "incorrect": {
+            "n": 4512,
+            "mean": 1.0065395832061768,
+            "std": 0.6508163809776306,
+            "median": 1.0332555770874023
+          }
+        },
+        "d2_disagreement": {
+          "correct": {
+            "n": 5488,
+            "mean": 1.192196249961853,
+            "std": 0.5743939280509949,
+            "median": 1.3307380676269531
+          },
+          "incorrect": {
+            "n": 4512,
+            "mean": 0.9824978709220886,
+            "std": 0.4919111728668213,
+            "median": 0.9693164825439453
+          }
+        },
+        "raw_confusion_sum": {
+          "correct": {
+            "n": 5488,
+            "mean": 2.644132375717163,
+            "std": 1.0504815578460693,
+            "median": 2.9760208129882812
+          },
+          "incorrect": {
+            "n": 4512,
+            "mean": 1.9890375137329102,
+            "std": 1.0755763053894043,
+            "median": 1.9755568504333496
+          }
+        },
+        "z_confusion": {
+          "correct": {
+            "n": 5488,
+            "mean": 0.046706974506378174,
+            "std": 1.4155449867248535,
+            "median": 0.49393314123153687
+          },
+          "incorrect": {
+            "n": 4512,
+            "mean": -0.8360467553138733,
+            "std": 1.449360728263855,
+            "median": -0.8542121052742004
+          }
+        },
+        "probe1_agrees_with_final_rate_percent": {
+          "correct": 23.30539358600583,
+          "incorrect": 50.288120567375884
+        },
+        "probe2_agrees_with_final_rate_percent": {
+          "correct": 41.49052478134111,
+          "incorrect": 50.24379432624113
+        },
+        "pearson_corr_zconfusion_vs_mcp": {
+          "r": 0.08129224181175232,
+          "p_value": 3.898045887962086e-16
+        },
+        "confusion_auroc_original_direction__DIAGNOSTIC": 0.3266373489935488,
+        "confusion_auroc_REVERSED_direction__DIAGNOSTIC_ONLY": 0.6733626510064512
+      }
+    }
+  }
+}
