@@ -1,0 +1,191 @@
+{
+  "timestamp_utc": "2026-12-08T17:56:38.294182+00:00",
+  "device": "cuda",
+  "hyperparameters": {
+    "max_epochs": 300,
+    "patience": 20,
+    "batch_size": 128,
+    "learning_rate": 0.0001,
+    "seed": 42,
+    "input_feature": "pooled_layer3",
+    "optimizer": "Adam",
+    "loss": "MSE (unweighted) between sigmoid(ConfidNet(x)) and TCP"
+  },
+  "architecture": {
+    "layers": "Linear(64,400) -> ReLU -> Linear(400,400) -> ReLU (x3) -> Linear(400,1)",
+    "num_parameters": 507601,
+    "num_parameters_vs_model_a": "507601 vs Model A's 272,474 (1.86x larger)"
+  },
+  "training_result": {
+    "epochs_run": 24,
+    "max_epochs": 300,
+    "patience": 20,
+    "early_stopped": true,
+    "best_epoch": 4,
+    "best_val_loss": 0.1355757862329483,
+    "train_wall_time_seconds": 136.5354926586151,
+    "checkpoint_path": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/.runtime/checkpoints/confidnet_best.pt"
+  },
+  "training_curve": [
+    {
+      "epoch": 1,
+      "train_loss": 0.08603953104019164,
+      "val_loss": 0.19474391639232635,
+      "is_best": true
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.06816605489253998,
+      "val_loss": 0.19262634217739105,
+      "is_best": true
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.06440945499539376,
+      "val_loss": 0.1796232908964157,
+      "is_best": true
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.06231186026930809,
+      "val_loss": 0.1355757862329483,
+      "is_best": true
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.06108513744771481,
+      "val_loss": 0.15837886929512024,
+      "is_best": false
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.06017478152215481,
+      "val_loss": 0.15213824808597565,
+      "is_best": false
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.059123822128772735,
+      "val_loss": 0.1665159910917282,
+      "is_best": false
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0584471317589283,
+      "val_loss": 0.15222397446632385,
+      "is_best": false
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.057813386550545694,
+      "val_loss": 0.15510286390781403,
+      "is_best": false
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.05695804536044598,
+      "val_loss": 0.1735265851020813,
+      "is_best": false
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.05614207484722138,
+      "val_loss": 0.14404912292957306,
+      "is_best": false
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.05553370699286461,
+      "val_loss": 0.15556670725345612,
+      "is_best": false
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.054817765098810194,
+      "val_loss": 0.15927083790302277,
+      "is_best": false
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.05401444310247898,
+      "val_loss": 0.172042116522789,
+      "is_best": false
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.05343422069847584,
+      "val_loss": 0.15383432805538177,
+      "is_best": false
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.052908806923031806,
+      "val_loss": 0.158734530210495,
+      "is_best": false
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.052284760570526126,
+      "val_loss": 0.16158728301525116,
+      "is_best": false
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.051447238445281984,
+      "val_loss": 0.14138102531433105,
+      "is_best": false
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.05058162198066712,
+      "val_loss": 0.1576094627380371,
+      "is_best": false
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.050146115517616274,
+      "val_loss": 0.16437317430973053,
+      "is_best": false
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.04928741946518421,
+      "val_loss": 0.14216268062591553,
+      "is_best": false
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.0484534215003252,
+      "val_loss": 0.17552892863750458,
+      "is_best": false
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.048014328441023824,
+      "val_loss": 0.14489097893238068,
+      "is_best": false
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.0470249785810709,
+      "val_loss": 0.14553147554397583,
+      "is_best": false
+    }
+  ],
+  "tcp_target_verification": {
+    "tcp_in_valid_range": true,
+    "tcp_never_exceeds_mcp": true,
+    "tcp_equals_mcp_for_correct_predictions": true,
+    "num_correct_samples_checked": 63713
+  },
+  "reload_verification": {
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "frozen_parameter_check": true,
+  "deviations_from_original_paper": [
+    "No stage-2 fine-tuning / encoder duplication: Model A stays completely frozen throughout; ConfidNet trains as a standalone head on cached features (explicit instruction).",
+    "max_epochs=300 with patience=20 (early stopping on val MSE), vs. the original paper's fixed 500 epochs with no early stopping -- our own predeclared stopping rule.",
+    "Hidden width (400) kept fixed per the official repo's own convention across backbones, despite our 64-dim input being much smaller than VGG16's 512-dim -- this makes ConfidNet (507,601 params) larger than Model A itself (272,474 params)."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "timestamp_utc": "2026-12-08T18:39:07.973512+00:00",
+  "hardware": {
+    "python_version": "3.11.18",
+    "torch_version": "2.6.0+cu124",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "protocol": {
+    "batch_size": 500,
+    "num_samples": 2000,
+    "warmup_repeats": 5,
+    "timed_repeats": 20,
+    "cuda_synchronize": true,
+    "sample_set": "detector-validation IDs (first 2000), identical for both configurations"
+  },
+  "model_a_alone": {
+    "repeats": 20,
+    "num_samples_per_repeat": 2000,
+    "total_seconds_mean": 0.03932426879182458,
+    "total_seconds_std": 0.0019444592244682382,
+    "total_seconds_min": 0.03849356388673186,
+    "total_seconds_max": 0.04510131198912859,
+    "ms_per_sample_mean": 0.01966213439591229,
+    "ms_per_sample_std": 0.0009722296122341191
+  },
+  "model_a_plus_confidnet": {
+    "repeats": 20,
+    "num_samples_per_repeat": 2000,
+    "total_seconds_mean": 0.03944141564425081,
+    "total_seconds_std": 0.00018791013704598763,
+    "total_seconds_min": 0.03906617593020201,
+    "total_seconds_max": 0.03994181007146835,
+    "ms_per_sample_mean": 0.019720707822125406,
+    "ms_per_sample_std": 9.395506852299382e-05
+  },
+  "cached_head_only": {
+    "repeats": 20,
+    "num_samples_per_repeat": 2000,
+    "total_seconds_mean": 0.0004668819485232234,
+    "total_seconds_std": 7.518982372963821e-06,
+    "total_seconds_min": 0.0004585087299346924,
+    "total_seconds_max": 0.00048482464626431465,
+    "ms_per_sample_mean": 0.0002334409742616117,
+    "ms_per_sample_std": 3.7594911864819107e-06
+  },
+  "confidnet_marginal_overhead_ms_per_sample": 5.857342621311615e-05,
+  "confidnet_marginal_overhead_percent_of_model_a": 0.2978996330392972,
+  "note_on_prior_single_shot_measurement": "The previous (round-1) end-to-end timing (9.6s / 2000 samples, 4.8ms/sample) was a single, un-warmed-up measurement in a fresh process and is superseded by this warmed-up, repeated, synchronized benchmark -- see model_a_alone / model_a_plus_confidnet above for the corrected steady-state figures."
+}
