@@ -108,11 +108,13 @@ def save_checkpoint(probe: LinearProbe, layer_name: str, result: ProbeTrainingRe
 
 
 def load_checkpoint(layer_name: str, device: torch.device) -> LinearProbe:
-    """Reload a saved probe exactly as trained (architecture + weights)."""
+    """Reload a saved probe exactly as trained (architecture + weights), FROZEN."""
     path = checkpoint_path_for(layer_name)
     ckpt = torch.load(path, map_location=device, weights_only=False)
     probe = LinearProbe(ckpt["in_features"], ckpt["num_classes"]).to(device)
     probe.load_state_dict(ckpt["state_dict"])
+    for p in probe.parameters():
+        p.requires_grad = False
     probe.eval()
     return probe
 

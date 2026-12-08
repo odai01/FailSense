@@ -1,0 +1,110 @@
+{
+  "timestamp_utc": "2026-12-08T17:12:51.116443+00:00",
+  "random_seeds": {
+    "detector_split_seed": 42,
+    "probe_split_seed": 42
+  },
+  "hardware_extraction": {
+    "detector_train": {
+      "python_version": "3.11.18",
+      "torch_version": "2.6.0+cu124",
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+      "cuda_version": "12.4"
+    },
+    "detector_val": {
+      "python_version": "3.11.18",
+      "torch_version": "2.6.0+cu124",
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+      "cuda_version": "12.4"
+    }
+  },
+  "hardware_this_script": {
+    "python_version": "3.11.18",
+    "torch_version": "2.6.0+cu124"
+  },
+  "computational_costs": {
+    "detector_train_extraction_wall_time_seconds": 27.1063973903656,
+    "detector_val_extraction_wall_time_seconds": 1.3535754680633545,
+    "baseline_scoring_wall_time_seconds": 0.010174751281738281,
+    "metrics_computation_wall_time_seconds": 0.04204893112182617,
+    "plotting_wall_time_seconds": 2.131974935531616,
+    "total_evaluation_script_wall_time_seconds": 2.5154733657836914,
+    "note": "Extraction ran on GPU (RTX 2080 Ti, via SLURM); scoring/metrics/plotting are CPU-only and ran directly on the login node (no GPU operations after cache extraction)."
+  },
+  "cache_integrity": {
+    "detector_train": {
+      "all_arrays_expected_length": true,
+      "num_records_matches_expected": true,
+      "failure_labels_recomputation_matches_cache": true,
+      "image_ids_in_valid_range": true,
+      "all_corruption_codes_known": true,
+      "severities_in_valid_range": true,
+      "no_nan_or_inf_in_features_or_logits": true,
+      "all_passed": true
+    },
+    "detector_val": {
+      "all_arrays_expected_length": true,
+      "num_records_matches_expected": true,
+      "failure_labels_recomputation_matches_cache": true,
+      "image_ids_in_valid_range": true,
+      "all_corruption_codes_known": true,
+      "severities_in_valid_range": true,
+      "no_nan_or_inf_in_features_or_logits": true,
+      "all_passed": true
+    }
+  },
+  "frozen_parameter_check": {
+    "model_a_frozen": true,
+    "probe1_frozen": true,
+    "probe2_frozen": true
+  },
+  "corruption_assignment": {
+    "train_corruptions": [
+      "gaussian_blur",
+      "saturate",
+      "spatter"
+    ],
+    "val_corruption": "speckle_noise",
+    "standard_corruptions_touched": false
+  },
+  "normalization_used": {
+    "mean": [
+      0.4914,
+      0.4822,
+      0.4465
+    ],
+    "std": [
+      0.2023,
+      0.1994,
+      0.201
+    ]
+  },
+  "confusion_score_normalization": {
+    "mean": 2.609471154178574,
+    "std": 0.7421039398923946,
+    "fit_on": "detector_train cache (80,000 samples)"
+  },
+  "subset_sample_sizes": {
+    "clean": 2000,
+    "corrupted_all": 10000,
+    "severity_1": 2000,
+    "severity_2": 2000,
+    "severity_3": 2000,
+    "severity_4": 2000,
+    "severity_5": 2000
+  },
+  "results_files": {
+    "csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/baselines/baseline_results.csv",
+    "json": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/baselines/baseline_results.json",
+    "plots_dir": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/baselines/plots"
+  },
+  "methodological_limitations": [
+    "The SDN confusion score uses only 2 internal classifiers (layer1, layer2 probes), fewer than the original Shallow-Deep Networks paper's typical 6 -- this is a direct consequence of the prior probe-training step (layer3 was intentionally not probed), not a new choice made here.",
+    "Confusion-score normalization statistics (mean/std) were fit on the FULL detector_train cache (clean + the 3 training-exposure corruptions), not on clean-only training data -- the original SDN paper only ever normalizes on clean data since it has no corruption-robustness setting; this is an interpretive extension of 'training data' to our corruption-aware pipeline, flagged for review.",
+    "MCP, entropy, and margin are all deterministic functions of the same single softmax vector, so their rankings are highly correlated by construction in this single-model (non-ensemble) setting -- a known property of these baselines, not an artifact of this implementation.",
+    "Per-severity subsets are 2,000 samples each (single corruption type for validation, by design) -- point estimates only, no confidence intervals computed.",
+    "detector_test_ids and the 15 STANDARD_CORRUPTIONS were asserted untouched throughout, but this evaluation's generalization claims are necessarily limited to the single held-out validation corruption (speckle_noise); final testing on the 15 standard corruptions remains a separate, later step."
+  ]
+}
