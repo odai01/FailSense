@@ -1,0 +1,5 @@
+config,label,feature_dim,trainable_parameters
+repr_only,Repr-only (64d),64,3169
+repr_prob,Repr+Prob (142d),142,5713
+prob_disagree,Prob+Disagree (36d),36,1385
+full_v1,Full FailSense V1 (148d),148,6025
