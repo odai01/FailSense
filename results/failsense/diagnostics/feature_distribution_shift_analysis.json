@@ -1,0 +1,263 @@
+{
+  "train_clean": {
+    "n": 5000,
+    "standardized_representation": {
+      "mean_abs_per_dim_mean": 0.09575530141592026,
+      "mean_per_dim_std": 1.0111017227172852,
+      "max_abs_per_dim_mean": 0.40306907892227173,
+      "max_per_dim_std": 1.2166597843170166
+    },
+    "probe_accuracy_percent": {
+      "probe1": 42.24,
+      "probe2": 64.44
+    },
+    "disagreement_correct": {
+      "l1_probe1_probe2_mean": 0.6846607327461243,
+      "l1_probe1_final_mean": 1.4724003076553345,
+      "l1_probe2_final_mean": 1.0300251245498657,
+      "agree_probe1_probe2_rate": 0.5577464699745178,
+      "agree_probe1_final_rate": 0.4405200481414795,
+      "agree_probe2_final_rate": 0.6771397590637207
+    },
+    "disagreement_incorrect": {
+      "l1_probe1_probe2_mean": 0.5961937308311462,
+      "l1_probe1_final_mean": 1.356694221496582,
+      "l1_probe2_final_mean": 1.1850780248641968,
+      "agree_probe1_probe2_rate": 0.4935064911842346,
+      "agree_probe1_final_rate": 0.26233765482902527,
+      "agree_probe2_final_rate": 0.3532467484474182
+    }
+  },
+  "train_gaussian_blur": {
+    "n": 25000,
+    "standardized_representation": {
+      "mean_abs_per_dim_mean": 0.30184730887413025,
+      "mean_per_dim_std": 0.883416473865509,
+      "max_abs_per_dim_mean": 1.0945076942443848,
+      "max_per_dim_std": 1.1039936542510986
+    },
+    "probe_accuracy_percent": {
+      "probe1": 25.836,
+      "probe2": 35.152
+    },
+    "disagreement_correct": {
+      "l1_probe1_probe2_mean": 0.6554388403892517,
+      "l1_probe1_final_mean": 1.46168851852417,
+      "l1_probe2_final_mean": 1.228502631187439,
+      "agree_probe1_probe2_rate": 0.5320810675621033,
+      "agree_probe1_final_rate": 0.3136553466320038,
+      "agree_probe2_final_rate": 0.45646989345550537
+    },
+    "disagreement_incorrect": {
+      "l1_probe1_probe2_mean": 0.6752608418464661,
+      "l1_probe1_final_mean": 1.326012372970581,
+      "l1_probe2_final_mean": 1.2512438297271729,
+      "agree_probe1_probe2_rate": 0.5189550518989563,
+      "agree_probe1_final_rate": 0.22721749544143677,
+      "agree_probe2_final_rate": 0.285297691822052
+    }
+  },
+  "train_saturate": {
+    "n": 25000,
+    "standardized_representation": {
+      "mean_abs_per_dim_mean": 0.09119069576263428,
+      "mean_per_dim_std": 1.0067039728164673,
+      "max_abs_per_dim_mean": 0.5306932926177979,
+      "max_per_dim_std": 1.399070382118225
+    },
+    "probe_accuracy_percent": {
+      "probe1": 38.704,
+      "probe2": 57.608000000000004
+    },
+    "disagreement_correct": {
+      "l1_probe1_probe2_mean": 0.6781052947044373,
+      "l1_probe1_final_mean": 1.4802385568618774,
+      "l1_probe2_final_mean": 1.0967557430267334,
+      "agree_probe1_probe2_rate": 0.5240119099617004,
+      "agree_probe1_final_rate": 0.41073527932167053,
+      "agree_probe2_final_rate": 0.623496413230896
+    },
+    "disagreement_incorrect": {
+      "l1_probe1_probe2_mean": 0.6163138747215271,
+      "l1_probe1_final_mean": 1.3831086158752441,
+      "l1_probe2_final_mean": 1.2102890014648438,
+      "agree_probe1_probe2_rate": 0.46223145723342896,
+      "agree_probe1_final_rate": 0.2387387454509735,
+      "agree_probe2_final_rate": 0.3613998591899872
+    }
+  },
+  "train_spatter": {
+    "n": 25000,
+    "standardized_representation": {
+      "mean_abs_per_dim_mean": 0.2512578070163727,
+      "mean_per_dim_std": 0.9153868556022644,
+      "max_abs_per_dim_mean": 1.0645325183868408,
+      "max_per_dim_std": 1.1318836212158203
+    },
+    "probe_accuracy_percent": {
+      "probe1": 31.016,
+      "probe2": 50.407999999999994
+    },
+    "disagreement_correct": {
+      "l1_probe1_probe2_mean": 0.7937767505645752,
+      "l1_probe1_final_mean": 1.4893773794174194,
+      "l1_probe2_final_mean": 1.1122339963912964,
+      "agree_probe1_probe2_rate": 0.43811219930648804,
+      "agree_probe1_final_rate": 0.33951717615127563,
+      "agree_probe2_final_rate": 0.5783615112304688
+    },
+    "disagreement_incorrect": {
+      "l1_probe1_probe2_mean": 0.8568796515464783,
+      "l1_probe1_final_mean": 1.4580020904541016,
+      "l1_probe2_final_mean": 1.2256438732147217,
+      "agree_probe1_probe2_rate": 0.3366067707538605,
+      "agree_probe1_final_rate": 0.17781028151512146,
+      "agree_probe2_final_rate": 0.34162139892578125
+    }
+  },
+  "val_clean_EXISTING": {
+    "n": 2000,
+    "standardized_representation": {
+      "mean_abs_per_dim_mean": 0.09256938844919205,
+      "mean_per_dim_std": 1.015506625175476,
+      "max_abs_per_dim_mean": 0.3936788737773895,
+      "max_per_dim_std": 1.2142733335494995
+    },
+    "probe_accuracy_percent": {
+      "probe1": 44.45,
+      "probe2": 65.25
+    },
+    "disagreement_correct": {
+      "l1_probe1_probe2_mean": 0.6882956624031067,
+      "l1_probe1_final_mean": 1.4503955841064453,
+      "l1_probe2_final_mean": 0.9968782067298889,
+      "agree_probe1_probe2_rate": 0.5882669687271118,
+      "agree_probe1_final_rate": 0.4617868661880493,
+      "agree_probe2_final_rate": 0.6840689182281494
+    },
+    "disagreement_incorrect": {
+      "l1_probe1_probe2_mean": 0.6041776537895203,
+      "l1_probe1_final_mean": 1.3635138273239136,
+      "l1_probe2_final_mean": 1.1140450239181519,
+      "agree_probe1_probe2_rate": 0.5211267471313477,
+      "agree_probe1_final_rate": 0.26056337356567383,
+      "agree_probe2_final_rate": 0.4225352108478546
+    }
+  },
+  "val_corrupted_speckle_noise_EXISTING": {
+    "n": 10000,
+    "standardized_representation": {
+      "mean_abs_per_dim_mean": 0.6128028035163879,
+      "mean_per_dim_std": 0.7805985808372498,
+      "max_abs_per_dim_mean": 4.050731658935547,
+      "max_per_dim_std": 2.007817268371582
+    },
+    "probe_accuracy_percent": {
+      "probe1": 13.76,
+      "probe2": 25.330000000000002
+    },
+    "disagreement_correct": {
+      "l1_probe1_probe2_mean": 0.6833143830299377,
+      "l1_probe1_final_mean": 1.4519363641738892,
+      "l1_probe2_final_mean": 1.192196249961853,
+      "agree_probe1_probe2_rate": 0.5810859799385071,
+      "agree_probe1_final_rate": 0.23305393755435944,
+      "agree_probe2_final_rate": 0.41490525007247925
+    },
+    "disagreement_incorrect": {
+      "l1_probe1_probe2_mean": 0.637937605381012,
+      "l1_probe1_final_mean": 1.0065395832061768,
+      "l1_probe2_final_mean": 0.9824978709220886,
+      "agree_probe1_probe2_rate": 0.7597517967224121,
+      "agree_probe1_final_rate": 0.5028812289237976,
+      "agree_probe2_final_rate": 0.502437949180603
+    }
+  },
+  "diagnostic_gaussian_blur": {
+    "n": 10000,
+    "standardized_representation": {
+      "mean_abs_per_dim_mean": 0.3064211308956146,
+      "mean_per_dim_std": 0.8879590630531311,
+      "max_abs_per_dim_mean": 1.0923134088516235,
+      "max_per_dim_std": 1.1175289154052734
+    },
+    "probe_accuracy_percent": {
+      "probe1": 26.52,
+      "probe2": 36.09
+    },
+    "disagreement_correct": {
+      "l1_probe1_probe2_mean": 0.6527997255325317,
+      "l1_probe1_final_mean": 1.4597471952438354,
+      "l1_probe2_final_mean": 1.2196266651153564,
+      "agree_probe1_probe2_rate": 0.5437583327293396,
+      "agree_probe1_final_rate": 0.3166000247001648,
+      "agree_probe2_final_rate": 0.4569820761680603
+    },
+    "disagreement_incorrect": {
+      "l1_probe1_probe2_mean": 0.663832426071167,
+      "l1_probe1_final_mean": 1.3324766159057617,
+      "l1_probe2_final_mean": 1.2552522420883179,
+      "agree_probe1_probe2_rate": 0.5358792543411255,
+      "agree_probe1_final_rate": 0.21927933394908905,
+      "agree_probe2_final_rate": 0.2636279761791229
+    }
+  },
+  "diagnostic_saturate": {
+    "n": 10000,
+    "standardized_representation": {
+      "mean_abs_per_dim_mean": 0.08635322004556656,
+      "mean_per_dim_std": 1.0105983018875122,
+      "max_abs_per_dim_mean": 0.5219779014587402,
+      "max_per_dim_std": 1.406952977180481
+    },
+    "probe_accuracy_percent": {
+      "probe1": 41.24,
+      "probe2": 59.830000000000005
+    },
+    "disagreement_correct": {
+      "l1_probe1_probe2_mean": 0.6771848797798157,
+      "l1_probe1_final_mean": 1.463155746459961,
+      "l1_probe2_final_mean": 1.0687364339828491,
+      "agree_probe1_probe2_rate": 0.5530542731285095,
+      "agree_probe1_final_rate": 0.4361990988254547,
+      "agree_probe2_final_rate": 0.6434389352798462
+    },
+    "disagreement_incorrect": {
+      "l1_probe1_probe2_mean": 0.6308775544166565,
+      "l1_probe1_final_mean": 1.3839012384414673,
+      "l1_probe2_final_mean": 1.1914582252502441,
+      "agree_probe1_probe2_rate": 0.4448275864124298,
+      "agree_probe1_final_rate": 0.2525862157344818,
+      "agree_probe2_final_rate": 0.36982759833335876
+    }
+  },
+  "diagnostic_spatter": {
+    "n": 10000,
+    "standardized_representation": {
+      "mean_abs_per_dim_mean": 0.25217971205711365,
+      "mean_per_dim_std": 0.9170857667922974,
+      "max_abs_per_dim_mean": 1.0680830478668213,
+      "max_per_dim_std": 1.1678963899612427
+    },
+    "probe_accuracy_percent": {
+      "probe1": 32.519999999999996,
+      "probe2": 51.970000000000006
+    },
+    "disagreement_correct": {
+      "l1_probe1_probe2_mean": 0.8017077445983887,
+      "l1_probe1_final_mean": 1.4712847471237183,
+      "l1_probe2_final_mean": 1.0853174924850464,
+      "agree_probe1_probe2_rate": 0.45045825839042664,
+      "agree_probe1_final_rate": 0.35868218541145325,
+      "agree_probe2_final_rate": 0.5946246981620789
+    },
+    "disagreement_incorrect": {
+      "l1_probe1_probe2_mean": 0.88009113073349,
+      "l1_probe1_final_mean": 1.4597405195236206,
+      "l1_probe2_final_mean": 1.211208462715149,
+      "agree_probe1_probe2_rate": 0.3333333432674408,
+      "agree_probe1_final_rate": 0.180685356259346,
+      "agree_probe2_final_rate": 0.3385254442691803
+    }
+  }
+}

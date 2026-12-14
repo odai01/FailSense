@@ -1,0 +1,421 @@
+{
+  "timestamp_utc": "2026-12-14T16:18:30.562779+00:00",
+  "hardware": {
+    "python_version": "3.11.18",
+    "torch_version": "2.6.0+cu124",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "architecture": {
+    "feature_dim": 148,
+    "branches": "repr Linear(112,32)+ReLU | prob Linear(30,16)+ReLU | disagree Linear(6,8)+ReLU -> concat(56) -> fusion Linear(56,32)+ReLU -> output Linear(32,1)",
+    "num_trainable_parameters": 6025,
+    "num_frozen_probe_parameters": 500,
+    "num_total_parameters_incl_frozen_probes": 6525,
+    "expected_trainable": 6025,
+    "expected_total_with_probes": 6525,
+    "trainable_matches_expected": true,
+    "total_matches_expected": true
+  },
+  "hyperparameters": {
+    "max_epochs": 100,
+    "patience": 15,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "optimizer": "AdamW",
+    "loss": "BCEWithLogitsLoss (unweighted)",
+    "checkpoint_selection_criterion": "lowest corrupted-validation AURC",
+    "dropout": "none",
+    "precision": "FP32"
+  },
+  "training_result": {
+    "epochs_run": 19,
+    "max_epochs": 100,
+    "patience": 15,
+    "early_stopped": true,
+    "best_epoch": 4,
+    "best_val_aurc_corrupted": 0.24877350336209966,
+    "train_wall_time_seconds": 55.76283621788025,
+    "checkpoint_path": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/.runtime/checkpoints/failsense_v1_best.pt"
+  },
+  "feature_verification": {
+    "train_feature_shape": [
+      80000,
+      148
+    ],
+    "val_feature_shape": [
+      12000,
+      148
+    ],
+    "all_finite": true,
+    "representation_dim": 112,
+    "probability_dim": 30,
+    "disagreement_dim": 6,
+    "total_dim": 148
+  },
+  "split_isolation": {
+    "detector_test_ids_in_train": false,
+    "detector_test_ids_in_val": false
+  },
+  "reload_verification": {
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "computational_costs": {
+    "protocol": {
+      "warmup": 5,
+      "repeats": 20,
+      "cuda_synchronize": true,
+      "gpu_name": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "cached_head_only": {
+      "repeats": 20,
+      "num_samples": 12000,
+      "total_seconds_mean": 0.00029569773469120266,
+      "total_seconds_std": 1.871673867003521e-05,
+      "ms_per_sample_mean": 2.4641477890933552e-05,
+      "ms_per_sample_std": 1.559728222502934e-06
+    },
+    "end_to_end_model_a_plus_probes_plus_failsense": {
+      "repeats": 20,
+      "num_samples": 2000,
+      "total_seconds_mean": 0.04369787469040602,
+      "total_seconds_std": 0.0002859157060018327,
+      "ms_per_sample_mean": 0.02184893734520301,
+      "ms_per_sample_std": 0.00014295785300091635
+    },
+    "note": "Measured directly with warm-up + CUDA synchronization + repetitions, matching the protocol established in the ConfidNet round-2 correction. No speed claim is made relative to ConfidNet or the other baselines beyond what these numbers show -- FailSense's end-to-end path additionally requires running both probes (cheap linear layers), which ConfidNet's end-to-end path did not."
+  },
+  "high_confidence_error_analysis": {
+    "threshold_mcp": 0.9,
+    "num_high_confidence_errors": 1989,
+    "num_high_confidence_errors_as_percent_of_all_failures": 42.737430167597765,
+    "hce_composition": {
+      "clean": 57,
+      "corrupted": 1932
+    },
+    "random_baseline_note": "Theoretical random-rejection reference: expected detection rate = (1-coverage)*100%, i.e. 20%/10%/5%/1% at coverage 80%/90%/95%/99%. A method must be compared against THIS, not merely against other methods, to establish effective HCE detection.",
+    "rows": [
+      {
+        "method": "mcp",
+        "coverage": 0.8,
+        "n_total": 12000,
+        "n_accepted": 9600,
+        "n_rejected": 2400,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+        "detection_rate_minus_random_baseline_pp": -19.999999999999996
+      },
+      {
+        "method": "mcp",
+        "coverage": 0.9,
+        "n_total": 12000,
+        "n_accepted": 10800,
+        "n_rejected": 1200,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+        "detection_rate_minus_random_baseline_pp": -9.999999999999998
+      },
+      {
+        "method": "mcp",
+        "coverage": 0.95,
+        "n_total": 12000,
+        "n_accepted": 11400,
+        "n_rejected": 600,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+        "detection_rate_minus_random_baseline_pp": -5.000000000000004
+      },
+      {
+        "method": "mcp",
+        "coverage": 0.99,
+        "n_total": 12000,
+        "n_accepted": 11880,
+        "n_rejected": 120,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+        "detection_rate_minus_random_baseline_pp": -1.0000000000000009
+      },
+      {
+        "method": "entropy",
+        "coverage": 0.8,
+        "n_total": 12000,
+        "n_accepted": 9600,
+        "n_rejected": 2400,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+        "detection_rate_minus_random_baseline_pp": -19.999999999999996
+      },
+      {
+        "method": "entropy",
+        "coverage": 0.9,
+        "n_total": 12000,
+        "n_accepted": 10800,
+        "n_rejected": 1200,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+        "detection_rate_minus_random_baseline_pp": -9.999999999999998
+      },
+      {
+        "method": "entropy",
+        "coverage": 0.95,
+        "n_total": 12000,
+        "n_accepted": 11400,
+        "n_rejected": 600,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+        "detection_rate_minus_random_baseline_pp": -5.000000000000004
+      },
+      {
+        "method": "entropy",
+        "coverage": 0.99,
+        "n_total": 12000,
+        "n_accepted": 11880,
+        "n_rejected": 120,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+        "detection_rate_minus_random_baseline_pp": -1.0000000000000009
+      },
+      {
+        "method": "margin",
+        "coverage": 0.8,
+        "n_total": 12000,
+        "n_accepted": 9600,
+        "n_rejected": 2400,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+        "detection_rate_minus_random_baseline_pp": -19.999999999999996
+      },
+      {
+        "method": "margin",
+        "coverage": 0.9,
+        "n_total": 12000,
+        "n_accepted": 10800,
+        "n_rejected": 1200,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+        "detection_rate_minus_random_baseline_pp": -9.999999999999998
+      },
+      {
+        "method": "margin",
+        "coverage": 0.95,
+        "n_total": 12000,
+        "n_accepted": 11400,
+        "n_rejected": 600,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+        "detection_rate_minus_random_baseline_pp": -5.000000000000004
+      },
+      {
+        "method": "margin",
+        "coverage": 0.99,
+        "n_total": 12000,
+        "n_accepted": 11880,
+        "n_rejected": 120,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 0,
+        "hce_accepted_count_missed": 1989,
+        "hce_detection_rate_percent": 0.0,
+        "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+        "detection_rate_minus_random_baseline_pp": -1.0000000000000009
+      },
+      {
+        "method": "confusion",
+        "coverage": 0.8,
+        "n_total": 12000,
+        "n_accepted": 9600,
+        "n_rejected": 2400,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 403,
+        "hce_accepted_count_missed": 1586,
+        "hce_detection_rate_percent": 20.26143790849673,
+        "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+        "detection_rate_minus_random_baseline_pp": 0.26143790849673465
+      },
+      {
+        "method": "confusion",
+        "coverage": 0.9,
+        "n_total": 12000,
+        "n_accepted": 10800,
+        "n_rejected": 1200,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 186,
+        "hce_accepted_count_missed": 1803,
+        "hce_detection_rate_percent": 9.351432880844646,
+        "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+        "detection_rate_minus_random_baseline_pp": -0.6485671191553521
+      },
+      {
+        "method": "confusion",
+        "coverage": 0.95,
+        "n_total": 12000,
+        "n_accepted": 11400,
+        "n_rejected": 600,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 71,
+        "hce_accepted_count_missed": 1918,
+        "hce_detection_rate_percent": 3.5696329813976875,
+        "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+        "detection_rate_minus_random_baseline_pp": -1.430367018602317
+      },
+      {
+        "method": "confusion",
+        "coverage": 0.99,
+        "n_total": 12000,
+        "n_accepted": 11880,
+        "n_rejected": 120,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 3,
+        "hce_accepted_count_missed": 1986,
+        "hce_detection_rate_percent": 0.15082956259426847,
+        "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+        "detection_rate_minus_random_baseline_pp": -0.8491704374057324
+      },
+      {
+        "method": "confidnet",
+        "coverage": 0.8,
+        "n_total": 12000,
+        "n_accepted": 9600,
+        "n_rejected": 2400,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 109,
+        "hce_accepted_count_missed": 1880,
+        "hce_detection_rate_percent": 5.480140774258421,
+        "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+        "detection_rate_minus_random_baseline_pp": -14.519859225741575
+      },
+      {
+        "method": "confidnet",
+        "coverage": 0.9,
+        "n_total": 12000,
+        "n_accepted": 10800,
+        "n_rejected": 1200,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 24,
+        "hce_accepted_count_missed": 1965,
+        "hce_detection_rate_percent": 1.2066365007541477,
+        "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+        "detection_rate_minus_random_baseline_pp": -8.793363499245851
+      },
+      {
+        "method": "confidnet",
+        "coverage": 0.95,
+        "n_total": 12000,
+        "n_accepted": 11400,
+        "n_rejected": 600,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 6,
+        "hce_accepted_count_missed": 1983,
+        "hce_detection_rate_percent": 0.30165912518853694,
+        "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+        "detection_rate_minus_random_baseline_pp": -4.698340874811468
+      },
+      {
+        "method": "confidnet",
+        "coverage": 0.99,
+        "n_total": 12000,
+        "n_accepted": 11880,
+        "n_rejected": 120,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 2,
+        "hce_accepted_count_missed": 1987,
+        "hce_detection_rate_percent": 0.10055304172951232,
+        "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+        "detection_rate_minus_random_baseline_pp": -0.8994469582704886
+      },
+      {
+        "method": "failsense",
+        "coverage": 0.8,
+        "n_total": 12000,
+        "n_accepted": 9600,
+        "n_rejected": 2400,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 139,
+        "hce_accepted_count_missed": 1850,
+        "hce_detection_rate_percent": 6.988436400201106,
+        "random_rejection_expected_detection_rate_percent": 19.999999999999996,
+        "detection_rate_minus_random_baseline_pp": -13.01156359979889
+      },
+      {
+        "method": "failsense",
+        "coverage": 0.9,
+        "n_total": 12000,
+        "n_accepted": 10800,
+        "n_rejected": 1200,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 41,
+        "hce_accepted_count_missed": 1948,
+        "hce_detection_rate_percent": 2.0613373554550023,
+        "random_rejection_expected_detection_rate_percent": 9.999999999999998,
+        "detection_rate_minus_random_baseline_pp": -7.938662644544996
+      },
+      {
+        "method": "failsense",
+        "coverage": 0.95,
+        "n_total": 12000,
+        "n_accepted": 11400,
+        "n_rejected": 600,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 11,
+        "hce_accepted_count_missed": 1978,
+        "hce_detection_rate_percent": 0.5530417295123178,
+        "random_rejection_expected_detection_rate_percent": 5.000000000000004,
+        "detection_rate_minus_random_baseline_pp": -4.446958270487687
+      },
+      {
+        "method": "failsense",
+        "coverage": 0.99,
+        "n_total": 12000,
+        "n_accepted": 11880,
+        "n_rejected": 120,
+        "n_high_confidence_errors": 1989,
+        "hce_rejected_count": 3,
+        "hce_accepted_count_missed": 1986,
+        "hce_detection_rate_percent": 0.15082956259426847,
+        "random_rejection_expected_detection_rate_percent": 1.0000000000000009,
+        "detection_rate_minus_random_baseline_pp": -0.8491704374057324
+      }
+    ]
+  },
+  "results_files": {
+    "csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/v1/failsense_results.csv",
+    "hce_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/v1/high_confidence_error_coverage_analysis.csv",
+    "plots_dir": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/v1/plots"
+  },
+  "reorganization_note": "Post-hoc reorganization: output files physically moved from results/failsense/ (flat) to results/failsense/v1/ to separate V1 from V2 and from the generalization diagnostics. The path strings above were updated to match; no numeric result in this report or in the moved files was recomputed or altered."
+}

@@ -1,0 +1,314 @@
+{
+  "timestamp_utc": "2026-12-14T21:14:30.257911+00:00",
+  "device": "cuda",
+  "architecture_description": "failure_logit = logit(1-MCP) + residual_network(features); residual_network has IDENTICAL branch shapes to FailSense V1, output layer zero-initialized.",
+  "hyperparameters": {
+    "max_epochs": 100,
+    "patience": 15,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "optimizer": "AdamW",
+    "loss": "BCEWithLogitsLoss (unweighted)",
+    "checkpoint_selection_criterion": "lowest corrupted-validation AURC",
+    "dropout": "none",
+    "gating": "none",
+    "clipping": "none",
+    "precision": "FP32",
+    "identical_to_v1": true
+  },
+  "architecture": {
+    "feature_dim": 148,
+    "branches": "repr Linear(112,32)+ReLU | prob Linear(30,16)+ReLU | disagree Linear(6,8)+ReLU -> concat(56) -> fusion Linear(56,32)+ReLU -> output Linear(32,1) [zero-initialized], output = logit(1-MCP) + output_layer_result",
+    "num_trainable_parameters": 6025,
+    "num_frozen_probe_parameters": 500,
+    "num_total_parameters_incl_frozen_probes": 6525,
+    "expected_trainable": 6025,
+    "expected_total_with_probes": 6525,
+    "trainable_matches_expected": true,
+    "total_matches_expected": true
+  },
+  "mcp_anchor_verification": {
+    "mcp_formula_crosscheck_max_abs_diff_vs_baselines_module": 0.0,
+    "baseline_logit_finite": true,
+    "train_baseline_logit_range": [
+      -16.11809539794922,
+      1.339278221130371
+    ],
+    "val_baseline_logit_range": [
+      -16.11809539794922,
+      1.173767328262329
+    ]
+  },
+  "zero_residual_reproduces_mcp_verification": {
+    "train_baseline_logits": {
+      "max_abs_residual_at_init": 0.0,
+      "max_abs_diff_prob_vs_mcp_based_failure_score": 1.1920928955078125e-07,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    "val_baseline_logits": {
+      "max_abs_residual_at_init": 0.0,
+      "max_abs_diff_prob_vs_mcp_based_failure_score": 1.1920928955078125e-07,
+      "tolerance": 1e-06,
+      "passed": true
+    }
+  },
+  "feature_verification": {
+    "train_feature_shape": [
+      80000,
+      148
+    ],
+    "val_feature_shape": [
+      12000,
+      148
+    ],
+    "all_finite": true,
+    "representation_dim": 112,
+    "probability_dim": 30,
+    "disagreement_dim": 6,
+    "total_dim": 148
+  },
+  "split_isolation": {
+    "detector_test_ids_in_train": false,
+    "detector_test_ids_in_val": false
+  },
+  "training_result": {
+    "epochs_run": 16,
+    "max_epochs": 100,
+    "patience": 15,
+    "early_stopped": true,
+    "best_epoch": 1,
+    "best_val_aurc_corrupted": 0.23078118799851183,
+    "train_wall_time_seconds": 32.27907347679138,
+    "checkpoint_path": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/.runtime/checkpoints/failsense_v2_best.pt"
+  },
+  "training_curve": [
+    {
+      "epoch": 1,
+      "train_bce": 0.39853772373199464,
+      "val_bce_corrupted": 0.8388251662254333,
+      "val_auroc_corrupted": 0.7728463892205818,
+      "val_auprc_corrupted": 0.6713035410667101,
+      "val_aurc_corrupted": 0.23078118799851183,
+      "val_bce_clean": 0.20197896659374237,
+      "val_auroc_clean": 0.9090078685243863,
+      "val_auprc_clean": 0.35461975084088365,
+      "val_aurc_clean": 0.00965644918347462,
+      "is_best": true
+    },
+    {
+      "epoch": 2,
+      "train_bce": 0.34136358294487,
+      "val_bce_corrupted": 0.8277301788330078,
+      "val_auroc_corrupted": 0.7672312002783637,
+      "val_auprc_corrupted": 0.6691625632431666,
+      "val_aurc_corrupted": 0.23366269974957032,
+      "val_bce_clean": 0.19572250545024872,
+      "val_auroc_clean": 0.9046187783319941,
+      "val_auprc_clean": 0.3447253800612802,
+      "val_aurc_clean": 0.010071136468099552,
+      "is_best": false
+    },
+    {
+      "epoch": 3,
+      "train_bce": 0.31537389357089995,
+      "val_bce_corrupted": 0.7922370433807373,
+      "val_auroc_corrupted": 0.7629782476725493,
+      "val_auprc_corrupted": 0.6649669734623911,
+      "val_aurc_corrupted": 0.2360381310395878,
+      "val_bce_clean": 0.19536972045898438,
+      "val_auroc_clean": 0.9031974408344577,
+      "val_auprc_clean": 0.3417652651492604,
+      "val_aurc_clean": 0.01024563202304926,
+      "is_best": false
+    },
+    {
+      "epoch": 4,
+      "train_bce": 0.298953476023674,
+      "val_bce_corrupted": 0.8118978142738342,
+      "val_auroc_corrupted": 0.7651224932412175,
+      "val_auprc_corrupted": 0.6660893339658023,
+      "val_aurc_corrupted": 0.23465776021561097,
+      "val_bce_clean": 0.18264901638031006,
+      "val_auroc_clean": 0.908018617626101,
+      "val_auprc_clean": 0.35738434695351934,
+      "val_aurc_clean": 0.009824374816246682,
+      "is_best": false
+    },
+    {
+      "epoch": 5,
+      "train_bce": 0.2888850932598114,
+      "val_bce_corrupted": 0.8103737235069275,
+      "val_auroc_corrupted": 0.7522632794569195,
+      "val_auprc_corrupted": 0.6443018499152092,
+      "val_aurc_corrupted": 0.2409048145822073,
+      "val_bce_clean": 0.1837439239025116,
+      "val_auroc_clean": 0.9068133234281902,
+      "val_auprc_clean": 0.35972652598622185,
+      "val_aurc_clean": 0.00991792547202606,
+      "is_best": false
+    },
+    {
+      "epoch": 6,
+      "train_bce": 0.28213266777992246,
+      "val_bce_corrupted": 0.848167359828949,
+      "val_auroc_corrupted": 0.7510372808887993,
+      "val_auprc_corrupted": 0.6355393958390312,
+      "val_aurc_corrupted": 0.24136215357164043,
+      "val_bce_clean": 0.18057462573051453,
+      "val_auroc_clean": 0.9068663866947649,
+      "val_auprc_clean": 0.35927907010661014,
+      "val_aurc_clean": 0.009876627869892149,
+      "is_best": false
+    },
+    {
+      "epoch": 7,
+      "train_bce": 0.2768090784072876,
+      "val_bce_corrupted": 0.8531574010848999,
+      "val_auroc_corrupted": 0.7490346846375329,
+      "val_auprc_corrupted": 0.6246973740739303,
+      "val_aurc_corrupted": 0.24106690929130425,
+      "val_bce_clean": 0.18198078870773315,
+      "val_auroc_clean": 0.9061348716626996,
+      "val_auprc_clean": 0.3506411553166142,
+      "val_aurc_clean": 0.009931510531290119,
+      "is_best": false
+    },
+    {
+      "epoch": 8,
+      "train_bce": 0.27278509738445283,
+      "val_bce_corrupted": 0.7939280271530151,
+      "val_auroc_corrupted": 0.74163140275107,
+      "val_auprc_corrupted": 0.6158719951486091,
+      "val_aurc_corrupted": 0.24424260459633046,
+      "val_bce_clean": 0.1880342960357666,
+      "val_auroc_clean": 0.9035196106672326,
+      "val_auprc_clean": 0.3479105066469795,
+      "val_aurc_clean": 0.010161876563668753,
+      "is_best": false
+    },
+    {
+      "epoch": 9,
+      "train_bce": 0.2708809270381928,
+      "val_bce_corrupted": 0.9104348421096802,
+      "val_auroc_corrupted": 0.7376991651998945,
+      "val_auprc_corrupted": 0.6120432685337401,
+      "val_aurc_corrupted": 0.24803115237508244,
+      "val_bce_clean": 0.17983373999595642,
+      "val_auroc_clean": 0.906623811761852,
+      "val_auprc_clean": 0.3535241044319752,
+      "val_aurc_clean": 0.009843151696821621,
+      "is_best": false
+    },
+    {
+      "epoch": 10,
+      "train_bce": 0.26691463079452515,
+      "val_bce_corrupted": 0.8659761548042297,
+      "val_auroc_corrupted": 0.7386825123286397,
+      "val_auprc_corrupted": 0.6091052797071829,
+      "val_aurc_corrupted": 0.24596126154908082,
+      "val_bce_clean": 0.18180128931999207,
+      "val_auroc_clean": 0.905566336663685,
+      "val_auprc_clean": 0.3557919771744344,
+      "val_aurc_clean": 0.009951198579712425,
+      "is_best": false
+    },
+    {
+      "epoch": 11,
+      "train_bce": 0.2649029169082642,
+      "val_bce_corrupted": 0.8793312311172485,
+      "val_auroc_corrupted": 0.733169173586988,
+      "val_auprc_corrupted": 0.603105459663226,
+      "val_aurc_corrupted": 0.24874433729658368,
+      "val_bce_clean": 0.17863351106643677,
+      "val_auroc_clean": 0.9079011203929714,
+      "val_auprc_clean": 0.3641585288067746,
+      "val_aurc_clean": 0.009771031516672085,
+      "is_best": false
+    },
+    {
+      "epoch": 12,
+      "train_bce": 0.26164257764816284,
+      "val_bce_corrupted": 0.9021178483963013,
+      "val_auroc_corrupted": 0.7318926941502285,
+      "val_auprc_corrupted": 0.6040396687899825,
+      "val_aurc_corrupted": 0.2506375887486906,
+      "val_bce_clean": 0.18315136432647705,
+      "val_auroc_clean": 0.9035120302005791,
+      "val_auprc_clean": 0.3393504607550476,
+      "val_aurc_clean": 0.010079385024869172,
+      "is_best": false
+    },
+    {
+      "epoch": 13,
+      "train_bce": 0.2596471240520477,
+      "val_bce_corrupted": 0.9355562329292297,
+      "val_auroc_corrupted": 0.7259887344470463,
+      "val_auprc_corrupted": 0.594329432648759,
+      "val_aurc_corrupted": 0.2528323317731225,
+      "val_bce_clean": 0.1842806339263916,
+      "val_auroc_clean": 0.9028942221683167,
+      "val_auprc_clean": 0.3377407415443898,
+      "val_aurc_clean": 0.010140740335148871,
+      "is_best": false
+    },
+    {
+      "epoch": 14,
+      "train_bce": 0.25815953907966616,
+      "val_bce_corrupted": 0.8502632975578308,
+      "val_auroc_corrupted": 0.7303374391644956,
+      "val_auprc_corrupted": 0.5931838382088971,
+      "val_aurc_corrupted": 0.2481071759192544,
+      "val_bce_clean": 0.18446406722068787,
+      "val_auroc_clean": 0.9038531511999879,
+      "val_auprc_clean": 0.345509128571201,
+      "val_aurc_clean": 0.010056136406533994,
+      "is_best": false
+    },
+    {
+      "epoch": 15,
+      "train_bce": 0.2559036939144135,
+      "val_bce_corrupted": 0.9218528270721436,
+      "val_auroc_corrupted": 0.7215461756986229,
+      "val_auprc_corrupted": 0.5906795838520418,
+      "val_aurc_corrupted": 0.2554091160812705,
+      "val_bce_clean": 0.18028460443019867,
+      "val_auroc_clean": 0.9074349216937795,
+      "val_auprc_clean": 0.35897970424962,
+      "val_aurc_clean": 0.00973727032432865,
+      "is_best": false
+    },
+    {
+      "epoch": 16,
+      "train_bce": 0.2543648827791214,
+      "val_bce_corrupted": 0.8432750701904297,
+      "val_auroc_corrupted": 0.7224662602027894,
+      "val_auprc_corrupted": 0.5883395491301797,
+      "val_aurc_corrupted": 0.2525067511209211,
+      "val_bce_clean": 0.18602262437343597,
+      "val_auroc_clean": 0.9036560590669962,
+      "val_auprc_clean": 0.3582439410245443,
+      "val_aurc_clean": 0.010074643654431444,
+      "is_best": false
+    }
+  ],
+  "reload_verification": {
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "frozen_parameter_check": true,
+  "train_failure_rate_percent": 20.358749389648438,
+  "val_failure_rate_percent": 38.78333282470703,
+  "failsense_v1_untouched": {
+    "v1_checkpoint_path": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/.runtime/checkpoints/failsense_v1_best.pt",
+    "v2_checkpoint_path": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/.runtime/checkpoints/failsense_v2_best.pt",
+    "paths_distinct": true
+  },
+  "caveats": [
+    "epoch_zero_not_considered_in_selection: \"Epoch zero\" (the untrained, pure-MCP state, where failure_logit == baseline_logit exactly) was never itself a candidate in the checkpoint-selection loop below -- best_val_aurc starts at +inf and is first compared only AFTER epoch 1's gradient updates. best_epoch=1 means epoch 1 scored best among the EVALUATED epochs (1..16), not that the untrained anchor competed in and lost that selection.",
+    "no_theoretical_performance_guarantee: zero-initializing the residual network guarantees equality to the MCP-based failure score ONLY at construction (epoch zero). It is not a theoretical guarantee that the TRAINED model performs at or above MCP on any evaluation subset -- see results/failsense/v2/failsense_v2_results.csv, where trained FailSense V2's AUROC on the unseen-corruption (corrupted_all) subset (0.7728) is below plain MCP's (0.7820) on the same subset.",
+    "zero_residual_verification_strengthened_since_this_run: the \"zero_residual_reproduces_mcp_verification\" field in THIS (original, not re-run) report compared the model output against sigmoid(baseline_logit) -- an internal algebraic-inverse check. A later review strengthened this to compare directly against an independently-computed 1-MCP (failsense.baselines.mcp_score on the original final_logits); see reports/failsense_v2_evaluation_summary.json's \"zero_residual_reproduces_mcp_verification_eval_time_strengthened\" field for that stronger check, which also passed."
+  ]
+}

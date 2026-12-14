@@ -1,0 +1,492 @@
+[
+  {
+    "subset": "clean",
+    "method": "mcp",
+    "num_samples": 2000,
+    "accuracy_percent": 92.9,
+    "failure_rate_percent": 7.1,
+    "auroc": 0.9126066950681484,
+    "auprc": 0.3984878740282915,
+    "aurc": 0.009406051851869511
+  },
+  {
+    "subset": "clean",
+    "method": "entropy",
+    "num_samples": 2000,
+    "accuracy_percent": 92.9,
+    "failure_rate_percent": 7.1,
+    "auroc": 0.9123584347852454,
+    "auprc": 0.39426945041878225,
+    "aurc": 0.009433766280877573
+  },
+  {
+    "subset": "clean",
+    "method": "margin",
+    "num_samples": 2000,
+    "accuracy_percent": 92.9,
+    "failure_rate_percent": 7.1,
+    "auroc": 0.9124380296851075,
+    "auprc": 0.37441868374136883,
+    "aurc": 0.00941619885383583
+  },
+  {
+    "subset": "clean",
+    "method": "confusion",
+    "num_samples": 2000,
+    "accuracy_percent": 92.9,
+    "failure_rate_percent": 7.1,
+    "auroc": 0.5060416319228612,
+    "auprc": 0.0669841831717563,
+    "aurc": 0.06003275832901032
+  },
+  {
+    "subset": "clean",
+    "method": "confidnet",
+    "num_samples": 2000,
+    "accuracy_percent": 92.9,
+    "failure_rate_percent": 7.1,
+    "auroc": 0.9040047605330584,
+    "auprc": 0.36391117000279416,
+    "aurc": 0.010113596558866234
+  },
+  {
+    "subset": "clean",
+    "method": "failsense_v1",
+    "num_samples": 2000,
+    "accuracy_percent": 92.9,
+    "failure_rate_percent": 7.1,
+    "auroc": 0.8907578950560197,
+    "auprc": 0.323243408874417,
+    "aurc": 0.011282138533542464
+  },
+  {
+    "subset": "clean",
+    "method": "failsense_v2",
+    "num_samples": 2000,
+    "accuracy_percent": 92.9,
+    "failure_rate_percent": 7.1,
+    "auroc": 0.9090078685243863,
+    "auprc": 0.35461975084088365,
+    "aurc": 0.00965644918347462
+  },
+  {
+    "subset": "corrupted_all",
+    "method": "mcp",
+    "num_samples": 10000,
+    "accuracy_percent": 54.879999999999995,
+    "failure_rate_percent": 45.12,
+    "auroc": 0.7820305957679424,
+    "auprc": 0.6985316020596339,
+    "aurc": 0.22763306434939465
+  },
+  {
+    "subset": "corrupted_all",
+    "method": "entropy",
+    "num_samples": 10000,
+    "accuracy_percent": 54.879999999999995,
+    "failure_rate_percent": 45.12,
+    "auroc": 0.7856719625540186,
+    "auprc": 0.7065514233785751,
+    "aurc": 0.226295670884273
+  },
+  {
+    "subset": "corrupted_all",
+    "method": "margin",
+    "num_samples": 10000,
+    "accuracy_percent": 54.879999999999995,
+    "failure_rate_percent": 45.12,
+    "auroc": 0.7789047598047578,
+    "auprc": 0.6870366067502105,
+    "aurc": 0.22889798668613892
+  },
+  {
+    "subset": "corrupted_all",
+    "method": "confusion",
+    "num_samples": 10000,
+    "accuracy_percent": 54.879999999999995,
+    "failure_rate_percent": 45.12,
+    "auroc": 0.3266373893782437,
+    "auprc": 0.34333290875446565,
+    "aurc": 0.5545634458968123
+  },
+  {
+    "subset": "corrupted_all",
+    "method": "confidnet",
+    "num_samples": 10000,
+    "accuracy_percent": 54.879999999999995,
+    "failure_rate_percent": 45.12,
+    "auroc": 0.8160827484014123,
+    "auprc": 0.735287537816425,
+    "aurc": 0.20852688833116745
+  },
+  {
+    "subset": "corrupted_all",
+    "method": "failsense_v1",
+    "num_samples": 10000,
+    "accuracy_percent": 54.879999999999995,
+    "failure_rate_percent": 45.12,
+    "auroc": 0.7347492247753965,
+    "auprc": 0.619821851948438,
+    "aurc": 0.24877350336209966
+  },
+  {
+    "subset": "corrupted_all",
+    "method": "failsense_v2",
+    "num_samples": 10000,
+    "accuracy_percent": 54.879999999999995,
+    "failure_rate_percent": 45.12,
+    "auroc": 0.7728463892205818,
+    "auprc": 0.6713035410667101,
+    "aurc": 0.23078118799851183
+  },
+  {
+    "subset": "severity_1",
+    "method": "mcp",
+    "num_samples": 2000,
+    "accuracy_percent": 80.5,
+    "failure_rate_percent": 19.5,
+    "auroc": 0.8648200350374263,
+    "auprc": 0.5793874400672937,
+    "aurc": 0.050939413697188365
+  },
+  {
+    "subset": "severity_1",
+    "method": "entropy",
+    "num_samples": 2000,
+    "accuracy_percent": 80.5,
+    "failure_rate_percent": 19.5,
+    "auroc": 0.8659420289855072,
+    "auprc": 0.5923686304724528,
+    "aurc": 0.050729155726010056
+  },
+  {
+    "subset": "severity_1",
+    "method": "margin",
+    "num_samples": 2000,
+    "accuracy_percent": 80.5,
+    "failure_rate_percent": 19.5,
+    "auroc": 0.8630347189042841,
+    "auprc": 0.5493805306172124,
+    "aurc": 0.051290204209472834
+  },
+  {
+    "subset": "severity_1",
+    "method": "confusion",
+    "num_samples": 2000,
+    "accuracy_percent": 80.5,
+    "failure_rate_percent": 19.5,
+    "auroc": 0.39491161012900144,
+    "auprc": 0.15077176037038859,
+    "aurc": 0.2242713702705915
+  },
+  {
+    "subset": "severity_1",
+    "method": "confidnet",
+    "num_samples": 2000,
+    "accuracy_percent": 80.5,
+    "failure_rate_percent": 19.5,
+    "auroc": 0.8666555183946488,
+    "auprc": 0.5538404916107805,
+    "aurc": 0.04913252140633724
+  },
+  {
+    "subset": "severity_1",
+    "method": "failsense_v1",
+    "num_samples": 2000,
+    "accuracy_percent": 80.5,
+    "failure_rate_percent": 19.5,
+    "auroc": 0.8297133301481128,
+    "auprc": 0.47065564196957294,
+    "aurc": 0.05844312351508913
+  },
+  {
+    "subset": "severity_1",
+    "method": "failsense_v2",
+    "num_samples": 2000,
+    "accuracy_percent": 80.5,
+    "failure_rate_percent": 19.5,
+    "auroc": 0.853288740245262,
+    "auprc": 0.5087699313146956,
+    "aurc": 0.05269332331961677
+  },
+  {
+    "subset": "severity_2",
+    "method": "mcp",
+    "num_samples": 2000,
+    "accuracy_percent": 65.05000000000001,
+    "failure_rate_percent": 34.949999999999996,
+    "auroc": 0.7899299427424046,
+    "auprc": 0.6249670292374885,
+    "aurc": 0.15650833298487682
+  },
+  {
+    "subset": "severity_2",
+    "method": "entropy",
+    "num_samples": 2000,
+    "accuracy_percent": 65.05000000000001,
+    "failure_rate_percent": 34.949999999999996,
+    "auroc": 0.7937121109655938,
+    "auprc": 0.6391620570661125,
+    "aurc": 0.15528479061164768
+  },
+  {
+    "subset": "severity_2",
+    "method": "margin",
+    "num_samples": 2000,
+    "accuracy_percent": 65.05000000000001,
+    "failure_rate_percent": 34.949999999999996,
+    "auroc": 0.7863402093030671,
+    "auprc": 0.6100769352837778,
+    "aurc": 0.15773318766572253
+  },
+  {
+    "subset": "severity_2",
+    "method": "confusion",
+    "num_samples": 2000,
+    "accuracy_percent": 65.05000000000001,
+    "failure_rate_percent": 34.949999999999996,
+    "auroc": 0.3239128259432878,
+    "auprc": 0.2548550795116069,
+    "aurc": 0.4341145143976992
+  },
+  {
+    "subset": "severity_2",
+    "method": "confidnet",
+    "num_samples": 2000,
+    "accuracy_percent": 65.05000000000001,
+    "failure_rate_percent": 34.949999999999996,
+    "auroc": 0.8171781583221446,
+    "auprc": 0.6486721008481069,
+    "aurc": 0.14204885530653688
+  },
+  {
+    "subset": "severity_2",
+    "method": "failsense_v1",
+    "num_samples": 2000,
+    "accuracy_percent": 65.05000000000001,
+    "failure_rate_percent": 34.949999999999996,
+    "auroc": 0.7565348103527715,
+    "auprc": 0.5635433957715793,
+    "aurc": 0.16890402489085615
+  },
+  {
+    "subset": "severity_2",
+    "method": "failsense_v2",
+    "num_samples": 2000,
+    "accuracy_percent": 65.05000000000001,
+    "failure_rate_percent": 34.949999999999996,
+    "auroc": 0.7784052984443572,
+    "auprc": 0.6042364292543266,
+    "aurc": 0.15986638443228396
+  },
+  {
+    "subset": "severity_3",
+    "method": "mcp",
+    "num_samples": 2000,
+    "accuracy_percent": 55.3,
+    "failure_rate_percent": 44.7,
+    "auroc": 0.7716239668919985,
+    "auprc": 0.696565814817289,
+    "aurc": 0.23306335399171013
+  },
+  {
+    "subset": "severity_3",
+    "method": "entropy",
+    "num_samples": 2000,
+    "accuracy_percent": 55.3,
+    "failure_rate_percent": 44.7,
+    "auroc": 0.7743566715616669,
+    "auprc": 0.6981588265836105,
+    "aurc": 0.2319915799246782
+  },
+  {
+    "subset": "severity_3",
+    "method": "margin",
+    "num_samples": 2000,
+    "accuracy_percent": 55.3,
+    "failure_rate_percent": 44.7,
+    "auroc": 0.7690171770007808,
+    "auprc": 0.6907781378981349,
+    "aurc": 0.23415130786762664
+  },
+  {
+    "subset": "severity_3",
+    "method": "confusion",
+    "num_samples": 2000,
+    "accuracy_percent": 55.3,
+    "failure_rate_percent": 44.7,
+    "auroc": 0.32139620779073674,
+    "auprc": 0.33490859948478136,
+    "aurc": 0.5323338046529946
+  },
+  {
+    "subset": "severity_3",
+    "method": "confidnet",
+    "num_samples": 2000,
+    "accuracy_percent": 55.3,
+    "failure_rate_percent": 44.7,
+    "auroc": 0.8007188773054035,
+    "auprc": 0.7270541110466225,
+    "aurc": 0.21498510915713842
+  },
+  {
+    "subset": "severity_3",
+    "method": "failsense_v1",
+    "num_samples": 2000,
+    "accuracy_percent": 55.3,
+    "failure_rate_percent": 44.7,
+    "auroc": 0.7359015902682541,
+    "auprc": 0.6344776392087753,
+    "aurc": 0.25195801494393244
+  },
+  {
+    "subset": "severity_3",
+    "method": "failsense_v2",
+    "num_samples": 2000,
+    "accuracy_percent": 55.3,
+    "failure_rate_percent": 44.7,
+    "auroc": 0.7627816142173461,
+    "auprc": 0.6603641028008225,
+    "aurc": 0.23646293253983666
+  },
+  {
+    "subset": "severity_4",
+    "method": "mcp",
+    "num_samples": 2000,
+    "accuracy_percent": 41.800000000000004,
+    "failure_rate_percent": 58.199999999999996,
+    "auroc": 0.7127506412469787,
+    "auprc": 0.7353071687398036,
+    "aurc": 0.3880571042097039
+  },
+  {
+    "subset": "severity_4",
+    "method": "entropy",
+    "num_samples": 2000,
+    "accuracy_percent": 41.800000000000004,
+    "failure_rate_percent": 58.199999999999996,
+    "auroc": 0.7196281178579063,
+    "auprc": 0.7497189674803388,
+    "aurc": 0.38565231864739796
+  },
+  {
+    "subset": "severity_4",
+    "method": "margin",
+    "num_samples": 2000,
+    "accuracy_percent": 41.800000000000004,
+    "failure_rate_percent": 58.199999999999996,
+    "auroc": 0.7077326781104589,
+    "auprc": 0.7185509730809332,
+    "aurc": 0.39001508405744656
+  },
+  {
+    "subset": "severity_4",
+    "method": "confusion",
+    "num_samples": 2000,
+    "accuracy_percent": 41.800000000000004,
+    "failure_rate_percent": 58.199999999999996,
+    "auroc": 0.3424690475016031,
+    "auprc": 0.4673814745127604,
+    "aurc": 0.6389285756452554
+  },
+  {
+    "subset": "severity_4",
+    "method": "confidnet",
+    "num_samples": 2000,
+    "accuracy_percent": 41.800000000000004,
+    "failure_rate_percent": 58.199999999999996,
+    "auroc": 0.7646962709021852,
+    "auprc": 0.784966481610049,
+    "aurc": 0.35480978536229635
+  },
+  {
+    "subset": "severity_4",
+    "method": "failsense_v1",
+    "num_samples": 2000,
+    "accuracy_percent": 41.800000000000004,
+    "failure_rate_percent": 58.199999999999996,
+    "auroc": 0.6588966852463868,
+    "auprc": 0.6713352161112827,
+    "aurc": 0.41898009129894065
+  },
+  {
+    "subset": "severity_4",
+    "method": "failsense_v2",
+    "num_samples": 2000,
+    "accuracy_percent": 41.800000000000004,
+    "failure_rate_percent": 58.199999999999996,
+    "auroc": 0.7067291882470939,
+    "auprc": 0.7206906772150581,
+    "aurc": 0.39029310865789124
+  },
+  {
+    "subset": "severity_5",
+    "method": "mcp",
+    "num_samples": 2000,
+    "accuracy_percent": 31.75,
+    "failure_rate_percent": 68.25,
+    "auroc": 0.6646863372847625,
+    "auprc": 0.7789447898846944,
+    "aurc": 0.5307569479314033
+  },
+  {
+    "subset": "severity_5",
+    "method": "entropy",
+    "num_samples": 2000,
+    "accuracy_percent": 31.75,
+    "failure_rate_percent": 68.25,
+    "auroc": 0.6655014277061522,
+    "auprc": 0.7758818345613795,
+    "aurc": 0.5299219278206532
+  },
+  {
+    "subset": "severity_5",
+    "method": "margin",
+    "num_samples": 2000,
+    "accuracy_percent": 31.75,
+    "failure_rate_percent": 68.25,
+    "auroc": 0.6635689769548038,
+    "auprc": 0.7796705480115964,
+    "aurc": 0.5320743482822736
+  },
+  {
+    "subset": "severity_5",
+    "method": "confusion",
+    "num_samples": 2000,
+    "accuracy_percent": 31.75,
+    "failure_rate_percent": 68.25,
+    "auroc": 0.3980975454991203,
+    "auprc": 0.6019861312476784,
+    "aurc": 0.6927870004501759
+  },
+  {
+    "subset": "severity_5",
+    "method": "confidnet",
+    "num_samples": 2000,
+    "accuracy_percent": 31.75,
+    "failure_rate_percent": 68.25,
+    "auroc": 0.7263222866372473,
+    "auprc": 0.8213270737783617,
+    "aurc": 0.49157984765629414
+  },
+  {
+    "subset": "severity_5",
+    "method": "failsense_v1",
+    "num_samples": 2000,
+    "accuracy_percent": 31.75,
+    "failure_rate_percent": 68.25,
+    "auroc": 0.6229240575697269,
+    "auprc": 0.7372436195662526,
+    "aurc": 0.5498116165904342
+  },
+  {
+    "subset": "severity_5",
+    "method": "failsense_v2",
+    "num_samples": 2000,
+    "accuracy_percent": 31.75,
+    "failure_rate_percent": 68.25,
+    "auroc": 0.6611554324940152,
+    "auprc": 0.7701853358294111,
+    "aurc": 0.5308618859454377
+  }
+]
