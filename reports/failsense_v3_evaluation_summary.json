@@ -1,0 +1,193 @@
+{
+  "timestamp_utc": "2026-12-14T23:11:24.357088+00:00",
+  "hardware": {
+    "python_version": "3.11.18",
+    "torch_version": "2.6.0+cu124",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "primary_metric": "AURC (lower is better)",
+  "masking_spec": {
+    "intermediate_repr_mask_prob": 0.3333333333333333,
+    "prob_disagree_mask_prob": 0.3333333333333333,
+    "prob_disagree_shared_draw": true,
+    "final_layer_mask_prob": 0.0,
+    "fill_value": "training-set mean (0 for standardized representation; precomputed raw means for probability/disagreement)",
+    "rescaling": "none",
+    "masking_at_inference_or_validation": false
+  },
+  "masking_behavior_verification": {
+    "n_samples": 200000,
+    "final_layer_never_altered": true,
+    "intermediate_zero_when_masked": true,
+    "intermediate_unchanged_when_not_masked": true,
+    "prob_and_disagree_masked_exactly_jointly": true,
+    "prob_unchanged_when_not_masked": true,
+    "disagree_unchanged_when_not_masked": true,
+    "empirical_mask_rate_intermediate_repr": 0.3335299789905548,
+    "empirical_mask_rate_prob_disagree": 0.33223000168800354,
+    "target_mask_rate": 0.3333333333333333,
+    "mask_rate_within_tolerance": true,
+    "cross_group_mask_correlation": 0.001537037780508399,
+    "cross_group_independence_ok": true,
+    "all_checks_passed": true
+  },
+  "empirical_masking_rates_during_training": {
+    "intermediate_repr": 0.33342083333333333,
+    "prob_disagree": 0.3330619047619048,
+    "target": 0.3333333333333333,
+    "total_training_samples_seen": 1680000
+  },
+  "hyperparameters": {
+    "max_epochs": 100,
+    "patience": 15,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "optimizer": "AdamW",
+    "loss": "BCEWithLogitsLoss (unweighted)",
+    "checkpoint_selection_criterion": "lowest corrupted-validation AURC (no masking)",
+    "dropout_elementwise": "none (only the feature-group masking above)",
+    "precision": "FP32",
+    "identical_to_v1_except_masking": true
+  },
+  "architecture": {
+    "feature_dim": 148,
+    "model_class": "FailSenseV1 (reused unchanged)",
+    "num_trainable_parameters": 6025,
+    "num_frozen_probe_parameters": 500,
+    "num_total_parameters_incl_frozen_probes": 6525,
+    "expected_trainable": 6025,
+    "expected_total_with_probes": 6525,
+    "trainable_matches_expected": true
+  },
+  "training_result": {
+    "epochs_run": 21,
+    "max_epochs": 100,
+    "patience": 15,
+    "early_stopped": true,
+    "best_epoch": 6,
+    "best_val_aurc_corrupted": 0.24037837179485133,
+    "train_wall_time_seconds": 60.520708322525024,
+    "checkpoint_path": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/.runtime/checkpoints/failsense_v3_best.pt"
+  },
+  "reload_verification": {
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "key_aurc_comparison": {
+    "clean": {
+      "mcp": 0.009406051851869511,
+      "entropy": 0.009433766280877573,
+      "margin": 0.00941619885383583,
+      "confusion": 0.06003275832901032,
+      "confidnet": 0.010113596558866234,
+      "repr_only": 0.010174062574594363,
+      "repr_prob": 0.011487114210672512,
+      "prob_disagree": 0.019851543493270805,
+      "full_v1": 0.011282138533542464,
+      "v2": 0.00965644918347462,
+      "v3": 0.010961193435723467
+    },
+    "seen_corruption_all": {
+      "mcp": 0.06255608708825157,
+      "entropy": 0.0623990008210899,
+      "margin": 0.06276746893219196,
+      "confusion": 0.1958697677763085,
+      "confidnet": 0.04746856282198584,
+      "repr_only": 0.04800308389592714,
+      "repr_prob": 0.046204426659940075,
+      "prob_disagree": 0.06031211437277244,
+      "full_v1": 0.046185065406983944,
+      "v2": 0.050400166075813685,
+      "v3": 0.04641454984203526
+    },
+    "unseen_corruption_all": {
+      "mcp": 0.22763306434939465,
+      "entropy": 0.226295670884273,
+      "margin": 0.22889798668613892,
+      "confusion": 0.5545634458968123,
+      "confidnet": 0.20852688833116745,
+      "repr_only": 0.22446026239415404,
+      "repr_prob": 0.26631064586326764,
+      "prob_disagree": 0.24585794265530153,
+      "full_v1": 0.24877350336209966,
+      "v2": 0.23078118799851183,
+      "v3": 0.24037837179485133
+    }
+  },
+  "results_files": {
+    "comparison_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/v3/v3_comparison_results.csv",
+    "figures_dir": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/v3/figures"
+  },
+  "csv_verification": {
+    "file": "results/failsense/v3/v3_comparison_results.csv",
+    "total_rows": 121,
+    "unique_subset_method_pairs": 121,
+    "duplicate_rows": 0,
+    "unique_subsets": 11,
+    "unique_methods": 11,
+    "expected_rows": "11 subsets x 11 methods = 121",
+    "all_metric_values_finite": true,
+    "nan_count": 0,
+    "auroc_auprc_in_range_0_1": true,
+    "aurc_non_negative": true,
+    "passed": true
+  },
+  "reproducibility": {
+    "method": "Re-ran train_failsense_v3.py from scratch (same seed=42, same code, temporary checkpoint/report paths) and diffed every output against the original run.",
+    "best_epoch": {
+      "original": 6,
+      "reproduced": 6
+    },
+    "best_val_aurc_corrupted": {
+      "original": 0.24037837179485133,
+      "reproduced": 0.24037837179485133
+    },
+    "epochs_run": {
+      "original": 21,
+      "reproduced": 21
+    },
+    "full_training_curve_max_abs_diff_all_fields_all_epochs": 0.0,
+    "checkpoint_weight_tensors_max_abs_diff": 0.0,
+    "empirical_masking_rates": {
+      "original": {
+        "intermediate_repr": 0.33342083333333333,
+        "prob_disagree": 0.3330619047619048
+      },
+      "reproduced": {
+        "intermediate_repr": 0.33342083333333333,
+        "prob_disagree": 0.3330619047619048
+      }
+    },
+    "conclusion": "The training run (including the random masking draws) is bit-for-bit reproducible under the fixed seed=42 on this hardware/software stack. This confirms the IMPLEMENTATION is deterministic -- it does NOT establish that the reported trade-off (improved clean/unseen-corruption AURC, small seen-corruption AURC change) is stable across different seeds. See single_seed_limitation below."
+  },
+  "single_seed_limitation": "This experiment used exactly one random seed (42) for both weight initialization and every masking draw during training, per the project convention of a single predeclared seed used throughout. No multi-seed repetition was run. The reproducibility check above shows the result is deterministic given that seed, not that it is representative of the distribution of outcomes across different seeds. The magnitude of seed-to-seed variance for this configuration is unknown and was not estimated.",
+  "interpretation": {
+    "framing": "V3 is one point on an observed generalization trade-off surface across the FailSense variants tested in this project (V1, V2, repr_only, repr_prob, prob_disagree, V3) -- it is NOT shown to be an objectively optimal configuration. No single variant dominates on all three evaluation axes (clean, seen-corruption, unseen-corruption); several other methods (e.g. ConfidNet, repr_only) outperform V3 on specific subsets.",
+    "observed_differences_vs_full_v1": {
+      "clean_aurc": {
+        "v3": 0.010961193435723467,
+        "full_v1": 0.011282138533542464,
+        "direction": "v3 lower (better) by 0.000321"
+      },
+      "unseen_corruption_all_aurc": {
+        "v3": 0.24037837179485133,
+        "full_v1": 0.24877350336209966,
+        "direction": "v3 lower (better) by 0.008395"
+      },
+      "seen_corruption_all_aurc": {
+        "v3": 0.04641454984203526,
+        "full_v1": 0.046185065406983944,
+        "direction": "v3 higher (worse) by 0.000230 -- a small observed difference, not a claim of statistical indistinguishability (no significance test was computed)"
+      }
+    },
+    "overreliance_hypothesis_status": "The hypothesis motivating this experiment -- that full V1 overfits through its probability/disagreement features to the 3 training-exposure corruption types -- originates from an ASSOCIATION observed in the ablation study, which explicitly could not separate feature content from the parameter-count confound. V3's results (improved clean/unseen-corruption AURC, small seen-corruption AURC change) are CONSISTENT WITH this hypothesis but do not CONFIRM it: no mechanistic measurement (e.g. of what V3's trained weights actually rely on) was made, and the improvement could instead stem from the added training-time stochasticity acting as a general regularizer, independent of which specific features were targeted.",
+    "limitations": [
+      "Single seed (see single_seed_limitation).",
+      "One predeclared mask probability (p=1/3); no hyperparameter sweep was run, so sensitivity to this choice is unknown.",
+      "No statistical significance testing was performed on any reported AURC/AUROC/AUPRC difference; all differences are reported as raw observed magnitudes."
+    ]
+  }
+}
