@@ -1,0 +1,25 @@
+{
+  "protocol": {
+    "warmup": 5,
+    "repeats": 20,
+    "cuda_synchronize": true,
+    "gpu_name": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "cached_head_only": {
+    "repeats": 20,
+    "num_samples": 12000,
+    "total_seconds_mean": 0.00029569773469120266,
+    "total_seconds_std": 1.871673867003521e-05,
+    "ms_per_sample_mean": 2.4641477890933552e-05,
+    "ms_per_sample_std": 1.559728222502934e-06
+  },
+  "end_to_end_model_a_plus_probes_plus_failsense": {
+    "repeats": 20,
+    "num_samples": 2000,
+    "total_seconds_mean": 0.04369787469040602,
+    "total_seconds_std": 0.0002859157060018327,
+    "ms_per_sample_mean": 0.02184893734520301,
+    "ms_per_sample_std": 0.00014295785300091635
+  },
+  "note": "Measured directly with warm-up + CUDA synchronization + repetitions, matching the protocol established in the ConfidNet round-2 correction. No speed claim is made relative to ConfidNet or the other baselines beyond what these numbers show -- FailSense's end-to-end path additionally requires running both probes (cheap linear layers), which ConfidNet's end-to-end path did not."
+}

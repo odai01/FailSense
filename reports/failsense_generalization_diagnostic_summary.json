@@ -1,0 +1,36 @@
+{
+  "timestamp_utc": "2026-12-14T20:41:06.963591+00:00",
+  "purpose": "Diagnostic-only investigation of FailSense V1 / ConfidNet generalization. No retraining, no architecture changes, no ablations. Existing val cache/splits/results untouched.",
+  "csv_row_count_verification": {
+    "total_rows": 42,
+    "unique_method_subset_pairs": 42,
+    "expected": 42,
+    "passed": true
+  },
+  "diagnostic_cache_info": {
+    "pool_name": "diagnostic_seen_corruption_val",
+    "num_records": 30000,
+    "image_ids_source": "existing detector_val_ids (unchanged)",
+    "corruptions": [
+      "gaussian_blur",
+      "saturate",
+      "spatter"
+    ],
+    "severities": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "does_not_overwrite": [
+      "detector_val_cache.npz",
+      "failsense_results.csv"
+    ]
+  },
+  "results_files": {
+    "train_cache_breakdown_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/diagnostics/train_cache_breakdown.csv",
+    "seen_vs_unseen_comparison_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/diagnostics/seen_vs_unseen_corruption_comparison.csv",
+    "feature_distribution_shift_json": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/diagnostics/feature_distribution_shift_analysis.json"
+  }
+}
