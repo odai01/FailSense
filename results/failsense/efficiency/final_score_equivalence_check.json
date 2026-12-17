@@ -1,0 +1,124 @@
+{
+  "n_clean_samples": 2000,
+  "tolerance": 1e-05,
+  "mcp": {
+    "detector_only_vs_reference": {
+      "max_abs_diff": 2.384185791015625e-07,
+      "mean_abs_diff": 5.219876766204834e-08,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    },
+    "end_to_end_fresh_vs_reference": {
+      "max_abs_diff": 2.384185791015625e-07,
+      "mean_abs_diff": 5.219876766204834e-08,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    }
+  },
+  "entropy": {
+    "detector_only_vs_reference": {
+      "max_abs_diff": 2.384185791015625e-07,
+      "mean_abs_diff": 5.180503590995755e-08,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    },
+    "end_to_end_fresh_vs_reference": {
+      "max_abs_diff": 2.384185791015625e-07,
+      "mean_abs_diff": 5.180503590995755e-08,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    }
+  },
+  "margin": {
+    "detector_only_vs_reference": {
+      "max_abs_diff": 2.384185791015625e-07,
+      "mean_abs_diff": 5.182623863220215e-08,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    },
+    "end_to_end_fresh_vs_reference": {
+      "max_abs_diff": 2.384185791015625e-07,
+      "mean_abs_diff": 5.182623863220215e-08,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    }
+  },
+  "confusion": {
+    "detector_only_vs_reference": {
+      "max_abs_diff": 1.0635647472445608e-06,
+      "mean_abs_diff": 2.490209525168704e-07,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    },
+    "end_to_end_fresh_vs_reference": {
+      "max_abs_diff": 1.0635647472445608e-06,
+      "mean_abs_diff": 2.490209525168704e-07,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    }
+  },
+  "confidnet": {
+    "detector_only_vs_reference": {
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    },
+    "end_to_end_fresh_vs_reference": {
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    }
+  },
+  "full_v1": {
+    "detector_only_vs_reference": {
+      "max_abs_diff": 1.1920928955078125e-07,
+      "mean_abs_diff": 6.5414897107984874e-09,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    },
+    "end_to_end_fresh_vs_reference": {
+      "max_abs_diff": 1.1920928955078125e-07,
+      "mean_abs_diff": 6.5414897107984874e-09,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    }
+  },
+  "v2": {
+    "detector_only_vs_reference": {
+      "max_abs_diff": 0.00015452131628990173,
+      "mean_abs_diff": 1.6693649126438004e-06,
+      "fraction_exceeding_tol": 0.0335,
+      "passed": false
+    },
+    "end_to_end_fresh_vs_reference": {
+      "max_abs_diff": 0.00015452131628990173,
+      "mean_abs_diff": 1.6693649126438004e-06,
+      "fraction_exceeding_tol": 0.0335,
+      "passed": false
+    }
+  },
+  "v3": {
+    "detector_only_vs_reference": {
+      "max_abs_diff": 1.4901161193847656e-07,
+      "mean_abs_diff": 5.395298103394453e-09,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    },
+    "end_to_end_fresh_vs_reference": {
+      "max_abs_diff": 1.4901161193847656e-07,
+      "mean_abs_diff": 5.395298103394453e-09,
+      "fraction_exceeding_tol": 0.0,
+      "passed": true
+    }
+  },
+  "v2_anchor_logit_vs_final_probability_amplification": {
+    "anchor_logit_max_abs_diff": 0.6931467056274414,
+    "anchor_logit_mean_abs_diff": 0.016317322112619877,
+    "final_probability_max_abs_diff": 0.00015452131628990173,
+    "final_probability_mean_abs_diff": 1.6693649126438004e-06,
+    "note": "Shows how much of the documented anchor-logit amplification (ULP-level MCP noise amplified by V2's log-ratio formula into large logit differences for high-confidence samples) survives through sigmoid(anchor + residual) into the actual exported failure probability. Sigmoid compresses extreme logits, so large logit-space differences for very confident (near-0 or near-1 probability) samples can correspond to much smaller probability-space differences -- or may not, if the residual term pulls the operating point back toward the sigmoid's sensitive region; measured directly here, not assumed."
+  },
+  "all_passed": false
+}

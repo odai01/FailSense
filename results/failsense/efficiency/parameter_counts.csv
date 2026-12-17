@@ -1,0 +1,10 @@
+method,head_only_params,additional_overhead_vs_model_a,total_active_params,note
+model_a_alone,0,0,272474,
+mcp,0,0,272474,
+entropy,0,0,272474,
+margin,0,0,272474,
+confusion,0,500,272974,"0 LEARNED head params; 2 fixed scalar normalization constants (mean,std), not counted as parameters"
+confidnet,507601,507601,780075,
+full_v1,6025,6525,278999,
+v2,6025,6525,278999,
+v3,6025,6525,278999,

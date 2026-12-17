@@ -1,0 +1,99 @@
+{
+  "timestamp_utc": "2026-12-17T12:59:39.009623+00:00",
+  "hardware": {
+    "python_version": "3.11.18",
+    "torch_version": "2.6.0+cu124",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "protocol": {
+    "seed": 42,
+    "warmup_per_method": 10,
+    "repeats_batch1": 50,
+    "repeats_batch500": 30,
+    "batch_size": 500,
+    "precision": "FP32 throughout, with ONE documented exception: FailSense V2's anchor clamp/log sub-step (failsense.gpu_inference.gpu_mcp_anchor_logit) is computed in float64, exactly mirroring failsense_v2.mcp_anchor_logit's own deliberate float64 computation near the MCP clamp boundary -- see gpu_inference.py's gpu_mcp_anchor_logit docstring for the full rationale. This affects only that one scalar-per-sample sub-step, not the softmax/max that produces MCP, and not any other method's computation.",
+    "synchronization": "torch.cuda.synchronize() before and after every single timed repetition",
+    "interleaving": "methods run in a reproducibly-randomized (seed=42) order within each repeat-round, not method-by-method sequentially",
+    "input_source": "detector_val image IDs (split.val_ids[:500]), pre-normalized and GPU-resident before any timed region; final-test IDs never accessed"
+  },
+  "gpu_feature_equivalence_check": {
+    "passed": true,
+    "tolerance": 1e-05,
+    "file": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/efficiency/gpu_feature_construction_equivalence_check.json"
+  },
+  "gpu_final_score_equivalence_check": {
+    "passed": false,
+    "tolerance": 1e-05,
+    "n_clean_samples": 2000,
+    "file": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/efficiency/final_score_equivalence_check.json"
+  },
+  "parameter_counts": {
+    "file": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/efficiency/parameter_counts.csv",
+    "model_a_params": 272474,
+    "probe_params": 500,
+    "confidnet_params": 507601,
+    "fs1_params": 6025,
+    "fs2_params": 6025,
+    "fs3_params": 6025
+  },
+  "v1_vs_v3_statistical_comparison": {
+    "detector_only_batch1": {
+      "v1_mean_seconds": 0.0006961778085678816,
+      "v3_mean_seconds": 0.0006931787636131048,
+      "mean_diff_v1_minus_v3_seconds": 2.9990449547767205e-06,
+      "welch_t_statistic": 1.000060158580679,
+      "welch_t_pvalue": 0.31980927236742424,
+      "mannwhitney_u_statistic": 1376.0,
+      "mannwhitney_pvalue": 0.38694307714460696,
+      "alpha": 0.05,
+      "reject_null_of_equal_means_at_alpha_0_05": false,
+      "note": "Reports the test result as-is. Failing to reject H0 is NOT proof of equivalence; rejecting H0 is NOT proof the difference is practically meaningful at this magnitude."
+    },
+    "detector_only_batch500": {
+      "v1_mean_seconds": 0.0007109103413919607,
+      "v3_mean_seconds": 0.0007101300327728192,
+      "mean_diff_v1_minus_v3_seconds": 7.80308619141557e-07,
+      "welch_t_statistic": 0.2018772830023963,
+      "welch_t_pvalue": 0.8407200275264141,
+      "mannwhitney_u_statistic": 465.0,
+      "mannwhitney_pvalue": 0.8302552839111963,
+      "alpha": 0.05,
+      "reject_null_of_equal_means_at_alpha_0_05": false,
+      "note": "Reports the test result as-is. Failing to reject H0 is NOT proof of equivalence; rejecting H0 is NOT proof the difference is practically meaningful at this magnitude."
+    },
+    "end_to_end_batch1": {
+      "v1_mean_seconds": 0.0034614162612706424,
+      "v3_mean_seconds": 0.0034936662763357163,
+      "mean_diff_v1_minus_v3_seconds": -3.2250015065073915e-05,
+      "welch_t_statistic": -1.2985174024516695,
+      "welch_t_pvalue": 0.19715695943538225,
+      "mannwhitney_u_statistic": 1058.0,
+      "mannwhitney_pvalue": 0.18677943200775515,
+      "alpha": 0.05,
+      "reject_null_of_equal_means_at_alpha_0_05": false,
+      "note": "Reports the test result as-is. Failing to reject H0 is NOT proof of equivalence; rejecting H0 is NOT proof the difference is practically meaningful at this magnitude."
+    },
+    "end_to_end_batch500": {
+      "v1_mean_seconds": 0.00925026573240757,
+      "v3_mean_seconds": 0.009248191739122074,
+      "mean_diff_v1_minus_v3_seconds": 2.073993285495526e-06,
+      "welch_t_statistic": 0.23860654504660686,
+      "welch_t_pvalue": 0.8122629270313515,
+      "mannwhitney_u_statistic": 454.0,
+      "mannwhitney_pvalue": 0.9587314908134437,
+      "alpha": 0.05,
+      "reject_null_of_equal_means_at_alpha_0_05": false,
+      "note": "Reports the test result as-is. Failing to reject H0 is NOT proof of equivalence; rejecting H0 is NOT proof the difference is practically meaningful at this magnitude."
+    }
+  },
+  "results_files": {
+    "parameter_counts_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/efficiency/parameter_counts.csv",
+    "detector_only_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/efficiency/detector_only_latency_throughput.csv",
+    "end_to_end_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/efficiency/end_to_end_latency_throughput.csv",
+    "raw_timing_samples_json": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/efficiency/raw_timing_samples.json",
+    "v1_vs_v3_comparison_json": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/efficiency/v1_vs_v3_statistical_comparison.json",
+    "final_score_equivalence_json": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/efficiency/final_score_equivalence_check.json",
+    "figure": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/efficiency/detector_only_latency_batch1.png"
+  }
+}

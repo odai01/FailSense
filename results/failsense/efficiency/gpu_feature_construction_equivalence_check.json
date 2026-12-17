@@ -1,0 +1,56 @@
+{
+  "mcp": {
+    "max_abs_diff": 2.384185791015625e-07,
+    "passed": true
+  },
+  "entropy": {
+    "max_abs_diff": 2.384185791015625e-07,
+    "passed": true
+  },
+  "margin": {
+    "max_abs_diff": 2.384185791015625e-07,
+    "passed": true
+  },
+  "confusion": {
+    "max_abs_diff": 1.0635647472445608e-06,
+    "passed": true
+  },
+  "representation_raw": {
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "v1_representation_standardized": {
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "v2_representation_standardized": {
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "v3_representation_standardized": {
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "probability_features": {
+    "max_abs_diff": 2.384185791015625e-07,
+    "passed": true
+  },
+  "disagreement_features": {
+    "max_abs_diff": 4.76837158203125e-07,
+    "passed": true
+  },
+  "v2_anchor_formula_port_correctness_given_identical_mcp_input": {
+    "max_abs_diff": 0.0,
+    "passed": true,
+    "note": "Isolates whether this module's clamp/log steps correctly reproduce failsense_v2.mcp_anchor_logit's formula, GIVEN THE SAME mcp values on both sides -- decoupled from any upstream softmax discrepancy."
+  },
+  "v2_anchor_logit_end_to_end": {
+    "max_abs_diff": 0.6931467056274414,
+    "mean_abs_diff": 0.016317322112619877,
+    "fraction_of_samples_exceeding_tol": 0.3365,
+    "passed": null,
+    "note": "NOT gated on a blanket tolerance: the upstream MCP computation (see the 'mcp' check above) already agrees with numpy to within a few float32 ULPs (<1e-6 absolute), and the formula port itself is exact (see v2_anchor_formula_port_correctness_given_identical_mcp_input, diff=0.0) -- the end-to-end gap reported here is the EXPECTED, AMPLIFIED consequence of V2's log((1-MCP)/MCP) formula's derivative blowing up near MCP=0/1, not an implementation error. Reported in full so it is not hidden, not used as a go/no-go gate for the timing benchmark."
+  },
+  "all_passed": true,
+  "tolerance": 1e-05
+}
