@@ -1,0 +1,52 @@
+{
+  "timestamp_utc": "2026-12-17T14:15:43.674531+00:00",
+  "hardware": {
+    "python_version": "3.11.18",
+    "torch_version": "2.6.0+cu124",
+    "device": "cuda",
+    "gpu_name": "NVIDIA TITAN Xp"
+  },
+  "purpose": "Preflight verification of the paired image-ID-clustered bootstrap, run on synthetic data and EXISTING validation caches, required before the reserved detector-test IDs are accessed.",
+  "test_ids_touched": false,
+  "synthetic_checks": {
+    "a_point_estimate_matches_direct_call": {
+      "passed": true,
+      "cluster": 0.7324319409276759,
+      "direct": 0.7324319409276759
+    },
+    "b_independent_case_cluster_vs_row_width": {
+      "passed": true,
+      "cluster_ci_width": 0.018110265148786997,
+      "row_level_ci_width": 0.018709615031996862
+    },
+    "c_correlated_case_cluster_wider_than_row": {
+      "passed": true,
+      "cluster_ci_width": 0.06568569513254774,
+      "row_level_ci_width": 0.014733404451525933
+    },
+    "d_determinism_same_seed_identical_series": {
+      "passed": true
+    },
+    "all_passed": true
+  },
+  "regression_check_vs_published_v3_evaluation": {
+    "n_val_rows_checked": 77,
+    "n_diag_rows_checked": 11,
+    "n_mismatches": 0,
+    "mismatches": [],
+    "passed": true
+  },
+  "runtime_measurement_B_2000": {
+    "val_corrupted_all_n_rows": 10000,
+    "val_corrupted_all_seconds": 76.27110505104065,
+    "diag_seen_corruption_all_n_rows": 30000,
+    "diag_seen_corruption_all_seconds": 458.9537353515625,
+    "extrapolated_seconds": {
+      "clean_3000_pooled_only": 22.881331515312194,
+      "seen_corruption_45000_pooled_plus_macro": 688.4306030273438,
+      "unseen_corruption_225000_pooled_plus_macro": 3442.1530151367188
+    },
+    "extrapolated_total_minutes": 69.22441582798957
+  },
+  "all_hard_checks_passed": true
+}

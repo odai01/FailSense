@@ -1,0 +1,13 @@
+{
+  "checkpoint_sha256_before_final_test": {
+    "probe_layer1_best.pt": "f782a1aaf9a67695ac6ecefa19dfa372b6f6badead433838d4239341fdbda2c1",
+    "probe_layer2_best.pt": "d072e7abc542d6223ccbfd84f60e14f9dd5142b9278f6b3c96709776d7ce20dd",
+    "confidnet_best.pt": "692269fb8053d3f81199c889bf0dbb8cad0ed6baf22954461e0ab2c339444f9a",
+    "failsense_v1_best.pt": "0b0b65585a3ca3b9c1652c478989ff03127da18ba1e254efb408dc6057547598",
+    "failsense_v2_best.pt": "127ed377fd10d1668250f18ddab93f6967c1da989ad23dc30b5ef17a7f7dea04",
+    "failsense_v3_best.pt": "bf03775581ff3c91c62fcf9030adbb90ceb8b48d4b65c5e6aee9d9efd155ae3d",
+    "failsense_ablation_repr_only_best.pt": "9deab39d83832cc638c8839e9e79a1ed6c9241ddae5eb090d27b85f4d5f5587f",
+    "failsense_ablation_repr_prob_best.pt": "eed3cfe3afa0d7e41a32149c538f30bd50aa51d1660c452aec98787fb0f67583",
+    "failsense_ablation_prob_disagree_best.pt": "bf403b9787363bc26336b6a520e11e13f70908990dc040d08238cfdb20847f44"
+  }
+}

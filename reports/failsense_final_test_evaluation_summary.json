@@ -1,0 +1,173 @@
+{
+  "timestamp_utc": "2026-12-17T22:57:17.075016+00:00",
+  "hardware": {
+    "python_version": "3.11.18",
+    "torch_version": "2.6.0+cu124",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "scope": {
+    "no_retraining": true,
+    "no_model_selection": true,
+    "no_hyperparameter_tuning": true,
+    "no_checkpoint_changes": true,
+    "single_one_shot_pass": true
+  },
+  "data_isolation": {
+    "test_ids_count": 3000,
+    "train_val_test_disjoint": true,
+    "total_samples": 273000,
+    "clean_samples": 3000,
+    "seen_corruption_samples": 45000,
+    "unseen_corruption_samples": 225000,
+    "speckle_noise_excluded_from_unseen": true,
+    "speckle_noise_exclusion_reason": "Influenced V2/V3 checkpoint selection during validation; not a clean, never-touched unseen-corruption type for the final test."
+  },
+  "storage_format": {
+    "clean_and_unseen_corruption": "chunked, score-only (16 files, ~14MB total) -- replaces the original full-feature-cache approach, which hit a storage-quota wall writing its ~135MB file. Verified equivalent to the full-feature pipeline on detector_val/detector_train by scripts/verify_chunked_scoring_equivalence.py (reports/failsense_chunked_scoring_equivalence_summary.json).",
+    "seen_corruption": "full feature cache, unchanged (diagnostic_seen_corruption_test_cache.npz, succeeded on its first build attempt, preserved as-is)."
+  },
+  "checkpoint_integrity": {
+    "before": {
+      "checked_files": [
+        "probe_layer1_best.pt",
+        "probe_layer2_best.pt",
+        "confidnet_best.pt",
+        "failsense_v1_best.pt",
+        "failsense_v2_best.pt",
+        "failsense_v3_best.pt",
+        "failsense_ablation_repr_only_best.pt",
+        "failsense_ablation_repr_prob_best.pt",
+        "failsense_ablation_prob_disagree_best.pt"
+      ],
+      "mismatches": {},
+      "all_unchanged": true
+    },
+    "after": {
+      "checked_files": [
+        "probe_layer1_best.pt",
+        "probe_layer2_best.pt",
+        "confidnet_best.pt",
+        "failsense_v1_best.pt",
+        "failsense_v2_best.pt",
+        "failsense_v3_best.pt",
+        "failsense_ablation_repr_only_best.pt",
+        "failsense_ablation_repr_prob_best.pt",
+        "failsense_ablation_prob_disagree_best.pt"
+      ],
+      "mismatches": {},
+      "all_unchanged": true
+    }
+  },
+  "model_a_canonical_test_set_accuracy_documentation": {
+    "measurement": {
+      "num_test_images": 10000,
+      "measured_top1_accuracy_percent": 92.11,
+      "reported_top1_accuracy_percent": 92.6,
+      "abs_difference_pp": 0.49,
+      "tolerance_pp": 1.0,
+      "passed": true
+    },
+    "normalization_used_for_this_measurement": {
+      "std": [
+        0.2471,
+        0.2435,
+        0.2616
+      ],
+      "status": "superseded -- this is NOT the std used anywhere else in this project"
+    },
+    "normalization_currently_used_throughout_project": {
+      "mean": [
+        0.4914,
+        0.4822,
+        0.4465
+      ],
+      "std": [
+        0.2023,
+        0.1994,
+        0.201
+      ],
+      "source": "chenyaofo/pytorch-cifar-models' own published training log for this checkpoint"
+    },
+    "chronology": [
+      "2026-12-07 19:28:30 UTC -- SLURM job 1389596: sanity_check.py --with-test-eval, measured 92.11% (under the since-superseded std). Split did not yet exist.",
+      "2026-12-07 19:55:59 UTC -- SLURM job 1389651: repeat, same 92.11% (determinism check).",
+      "2026-12-07 ~19:56 - 2026-12-08 00:00 UTC -- normalization std corrected to the verified values; every detector cache/model built from this point on uses only the verified std.",
+      "2026-12-07 19:55:59 UTC -- SLURM job 1389744: sanity_check.py (no --with-test-eval) -- test-set eval explicitly skipped, this is the run reflected in the current model_a_summary.json.",
+      "2026-12-08 00:00:40 UTC -- config.py committed with the verified std.",
+      "2026-12-08 00:02:22 UTC -- detector_split_ids.json created (train/val/test partition). From this point on, the reserved 3,000 detector-test IDs were never accessed again until this final evaluation."
+    ],
+    "conclusion": "The only full-canonical-test-set Model A accuracy check in this project (92.11%) is a preprocessing/normalization sanity check under a since-superseded std, performed BEFORE the detector train/val/test split existed. It never touched any failure-detection decision, and it predates the reserved test IDs' existence as a concept, so it is not a breach of this project's test-isolation rule. Model A's accuracy under the CURRENTLY-used, verified preprocessing has not been separately re-measured on the full canonical test set in this project."
+  },
+  "primary_result": {
+    "metric": "pooled AURC, seen-corruption subset (45,000 samples)",
+    "method": "full_v1",
+    "point_estimate": 0.04470685113234435,
+    "ci_95_lower": 0.041145602606449574,
+    "ci_95_upper": 0.04834010271252936,
+    "auroc_complementary": 0.9134892016651249,
+    "auprc_complementary": 0.7405894863869613
+  },
+  "key_aurc_comparison_seen_corruption_pooled": {
+    "mcp": 0.061940509638837266,
+    "entropy": 0.06177905304201201,
+    "margin": 0.06221862068668364,
+    "confusion": 0.2105456080896128,
+    "confidnet": 0.04663775318063589,
+    "repr_only": 0.0471432743850963,
+    "repr_prob": 0.04475811835067162,
+    "prob_disagree": 0.05855355200986844,
+    "full_v1": 0.04470685113234435,
+    "v2": 0.04958782233310553,
+    "v3": 0.045381161993571804
+  },
+  "key_auroc_comparison_clean": {
+    "mcp": 0.915571289235232,
+    "entropy": 0.9161398242342466,
+    "margin": 0.9151004580286407,
+    "confusion": 0.49143659950373214,
+    "confidnet": 0.9112192591020347,
+    "repr_only": 0.9056097137784247,
+    "repr_prob": 0.8987064354792792,
+    "prob_disagree": 0.8190155163729657,
+    "full_v1": 0.899723902558997,
+    "v2": 0.9130267792618647,
+    "v3": 0.8955378004181048
+  },
+  "key_auroc_comparison_unseen_corruption_pooled": {
+    "mcp": 0.8240514539157711,
+    "entropy": 0.8265019182499428,
+    "margin": 0.8216853063733689,
+    "confusion": 0.41778306037281604,
+    "confidnet": 0.8529792410790094,
+    "repr_only": 0.8417564027860285,
+    "repr_prob": 0.8037128440340743,
+    "prob_disagree": 0.8053978481401888,
+    "full_v1": 0.824399627556273,
+    "v2": 0.8288482403985036,
+    "v3": 0.8268680090111791
+  },
+  "bootstrap_protocol": {
+    "method": "paired, image-ID-clustered percentile bootstrap",
+    "B": 2000,
+    "seed": 42,
+    "ci_type": "95% percentile (2.5/97.5)",
+    "elapsed_seconds": 8695.870558977127,
+    "preflight_verification": "reports/failsense_final_test_preflight_summary.json (passed before any test data was touched)"
+  },
+  "runtime_seconds_total": 8710.707859039307,
+  "results_files": {
+    "clean_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/final_test/tables/clean_results.csv",
+    "seen_corruption_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/final_test/tables/seen_corruption_results.csv",
+    "seen_corruption_macro_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/final_test/tables/seen_corruption_macro_average.csv",
+    "unseen_corruption_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/final_test/tables/unseen_corruption_results.csv",
+    "unseen_corruption_macro_csv": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/final_test/tables/unseen_corruption_macro_average.csv",
+    "hce_csvs": [
+      "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/final_test/tables/hce_analysis_clean.csv",
+      "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/final_test/tables/hce_analysis_seen_corruption.csv",
+      "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/final_test/tables/hce_analysis_unseen_corruption.csv"
+    ],
+    "bootstrap_json": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/final_test/bootstrap_confidence_intervals.json",
+    "figures_dir": "/home/sharifm/teaching/tml-0368-4075/odaiagbaria1/FailSense/results/failsense/final_test/figures"
+  }
+}
