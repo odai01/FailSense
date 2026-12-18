@@ -1,0 +1,144 @@
+{
+  "timestamp_utc": "2026-12-18T00:00:00+00:00",
+  "purpose": "Consolidated audit of the final held-out test evaluation: the storage-quota incident that forced a change of approach, the verification performed on that new approach before and after it touched the reserved test IDs, and the protocol deviations and residual limitations that resulted. This file is a record of verification work; it does not change, rerun, or supersede any number in reports/failsense_final_test_evaluation_summary.json or results/failsense/final_test/.",
+  "primary_result_unchanged": {
+    "metric": "pooled AURC, seen-corruption subset (45,000 samples)",
+    "method": "full_v1",
+    "point_estimate": 0.04470685113234435,
+    "ci_95_lower": 0.041145602606449574,
+    "ci_95_upper": 0.04834010271252936,
+    "auroc_complementary": 0.9134892016651249,
+    "auprc_complementary": 0.7405894863869613,
+    "source": "reports/failsense_final_test_evaluation_summary.json (untouched by this audit)"
+  },
+
+  "storage_quota_incident": {
+    "what_happened": "The original full-feature cache for the clean+unseen-corruption pool (228,000 records, ~135MB) repeatedly failed to write (and at one point produced a truncated, corrupted file -- verified: only 5/11 arrays readable -- deleted with authorization after independent verification).",
+    "root_cause": "Empirically derived, not confirmed by any admin-facing quota tool: write-test experiments showed a hard, repeatable new-write ceiling of exactly 125,829,120 bytes (120 MiB) immediately after freeing ~135MB, implying an ambient quota ceiling of roughly 216-225MB somewhere in the storage path -- unrelated to, and much tighter than, the 10GB home-filesystem and 16TB netapp quota lines `quota -s`/`df` reported (neither of which correlated with the observed failures).",
+    "mitigation": "Replaced the single large full-feature cache with 16 small, resumable, score-only chunk files (one per corruption type + clean) storing only each method's score plus (image_id, failure_label, corruption_code, severity) -- 14,198,496 bytes (14.2MB) total vs. ~135MB, a ~9.5x reduction.",
+    "authorized_deletion": "detector_test_cache.npz (135MB), verified truncated/corrupted before deletion, removed with explicit user authorization. No other files were deleted at any point in this project.",
+    "files_not_affected": "detector_train_cache.npz, detector_val_cache.npz, diagnostic_seen_corruption_val_cache.npz, diagnostic_seen_corruption_test_cache.npz (the valid, preserved seen-corruption test cache) were never touched by this incident or its mitigation."
+  },
+
+  "chunked_pipeline_equivalence_verification": {
+    "purpose": "Before trusting the new chunked/score-only pipeline on the reserved test IDs, verify it reproduces the original full-feature-cache pipeline's results on existing, non-reserved data (detector_val, detector_train).",
+    "script": "scripts/verify_chunked_scoring_equivalence.py",
+    "report": "reports/failsense_chunked_scoring_equivalence_summary.json",
+    "overall_result": "all_passed: true (both pools)",
+    "raw_score_max_abs_diff_by_method": {
+      "note": "Two independent GPU forward passes over the same images, grouped into different batches (chunked-by-corruption-type vs. one combined order). Values vary somewhat between repeated runs of this same check, consistent with ordinary GPU float32 run-to-run nondeterminism, not a fixed deterministic discrepancy.",
+      "tolerance": "5e-5 for all methods except v2 (see v2_exception)",
+      "detector_val": {
+        "mcp": 3.815e-06, "entropy": 4.768e-06, "margin": 7.510e-06, "confusion": 2.016e-05,
+        "confidnet": 2.146e-06, "repr_only": 1.699e-06, "repr_prob": 2.086e-06, "prob_disagree": 3.755e-06,
+        "full_v1": 1.967e-06, "v2": 6.273e-06, "v3": 1.609e-06
+      },
+      "detector_train": {
+        "mcp": 3.994e-06, "entropy": 5.484e-06, "margin": 8.076e-06, "confusion": 1.823e-05,
+        "confidnet": 2.712e-06, "repr_only": 2.593e-06, "repr_prob": 4.768e-06, "prob_disagree": 5.066e-06,
+        "full_v1": 5.454e-06, "v2": 4.244e-05, "v3": 4.351e-06
+      },
+      "v2_exception": "v2's raw score is NOT gated (passed: null in the underlying report). v2's log((1-MCP)/MCP) anchor amplifies ordinary ULP-level MCP differences between independent forward passes; this is a pre-existing, documented property (results/failsense/efficiency/final_score_equivalence_check.json, there up to 1.545e-4), not specific to chunking. Observed here (6.27e-06, 4.24e-05) stayed well under that historical ceiling, but the ceiling itself is an observed maximum across runs performed so far, not a formally proven bound -- flagged as a limitation below."
+    },
+    "metric_level_max_abs_diff": {
+      "note": "Computed via the SAME ftc.evaluate_mask used by the real final-test evaluation, on the 'corrupted_all' (severity>0) subset, all 11 methods. Tolerance 1e-5.",
+      "detector_val": {"auroc": 1.41e-07, "auprc": 1.07e-06, "aurc": 1.72e-07},
+      "detector_train": {"auroc": 4.95e-08, "auprc": 2.37e-07, "aurc": 1.21e-08}
+    },
+    "hce_equivalence": {
+      "note": "HCE's detection rate is a discrete-count statistic computed after a hard argsort+cutoff at each coverage level; a sample at the exact rank boundary could flip sides under the same raw-score noise tolerated above, moving the rejected-count by +-1 per flip. Gated on the IMPLIED FLIP COUNT (|rejected_full - rejected_chunked|), not on a fixed percentage-point threshold, so the bar does not silently tighten/loosen with n_high_confidence_errors.",
+      "tolerance_max_boundary_flips": 3,
+      "observed_max_boundary_flips": 0,
+      "cells_checked": "11 methods x 4 coverage levels x 2 pools = 88 cells, all 0 flips",
+      "caveat": "This tolerance was never actually exercised (observed value was always 0), so it is principled but untested at its own boundary -- flagged as a limitation below."
+    }
+  },
+
+  "test_chunk_integrity_audit": {
+    "purpose": "Independent, from-scratch re-verification of all 16 built test chunks (not reused from the build script's own in-process asserts).",
+    "chunks_checked": 16,
+    "total_records": 228000,
+    "checks_performed": [
+      "dtypes: float32 for all 11 method scores; int64 for failure_labels/image_ids; int8 for corruption_codes/severities -- all correct",
+      "all scores finite (no NaN/Inf) -- confirmed",
+      "failure_labels strictly binary {0,1} -- confirmed",
+      "each chunk's corruption_codes are exactly one expected code (clean=0, else CORRUPTION_TO_CODE[name]) -- confirmed",
+      "severities present are exactly {0} for the clean chunk or {1,2,3,4,5} for each corruption chunk -- confirmed",
+      "every per-severity-group image_id set equals the reserved 3,000 test IDs exactly (no missing, no extra, no duplicate) -- confirmed",
+      "zero image IDs from any chunk intersect the train or val ID sets -- confirmed",
+      "cross-chunk: concatenating all 16 chunks' (image_id, corruption_code, severity) triples yields exactly 228,000 unique triples (zero duplicates) -- confirmed"
+    ],
+    "issues_found": 0,
+    "result": "PASSED -- 0 issues across all 16 chunks and 228,000 records",
+    "automated_regression_gap": "The reload-time function actually used by the build/eval scripts, verify_scores_only_chunk_integrity(), checks only: all 11 methods present, record count matches expectation, all arrays same length, no NaN/Inf. It does NOT itself check dtypes, sample uniqueness, or corruption/severity coverage -- those hold today because of build-time construction (asserts inside build_final_test_unseen_scores_chunked.py) plus this one-off manual audit, not because of a standing automated guard. Flagged as a limitation below."
+  },
+
+  "checkpoint_integrity_across_chunk_building_stage": {
+    "question": "Does checkpoint-hash evidence cover the chunk-building stage, not just the final-evaluation script's own before/after check?",
+    "method": "Timestamp bracketing of EXISTING records -- no new retrospective hash check was fabricated.",
+    "timeline_utc": [
+      {"time": "14:17:19", "event": "reports/checkpoint_hashes_before_final_test.json created (hash snapshot of all 9 checkpoints)"},
+      {"time": "~20:27-20:28", "event": "chunk-build job (build_final_test_unseen_scores_chunked.py) ran and finished at 20:28:12 -- this script does NOT hash checkpoints itself (confirmed by source inspection)"},
+      {"time": "20:31:25", "event": "run_final_test_evaluation.py (job 1493230) started; its first action re-hashes all 9 checkpoints LIVE and compares against the 14:17:19 snapshot -- result: all_unchanged=true"},
+      {"time": "22:57:17", "event": "run_final_test_evaluation.py finished; re-hashed again -- result: all_unchanged=true"}
+    ],
+    "conclusion": "The 14:17:19 -> 20:31:25 bracket (confirmed unchanged by the final-eval script's own 'before' check) fully contains the chunk-build window (~20:27-20:28). This transitively establishes that checkpoints were unchanged across the chunk-building stage too, without a check having been wrapped directly around that stage.",
+    "caveat": "A hash-based bracket cannot detect a hypothetical modify-then-revert-to-identical-bytes within the window. Purely theoretical here: all 9 checkpoint .pt file mtimes are from 2026-12-07 to 2026-12-15, untouched since, corroborating (not required by) the hash-based proof."
+  },
+
+  "bootstrap_verification": {
+    "point_estimate_cross_check": {
+      "method": "Every point_estimate in bootstrap_confidence_intervals.json (pooled and macro, all subsets, all 11 methods, all 3 metrics) compared against the independently-saved result-table CSVs (clean_results.csv, seen/unseen_corruption_results.csv, seen/unseen_corruption_macro_average.csv).",
+      "comparisons_checked": 165,
+      "max_abs_diff": 0.0,
+      "mismatches": 0
+    },
+    "paired_resampling_code_confirmation": {
+      "mechanism": "src/failsense/bootstrap.py: build_id_to_row_indices() clusters all row indices sharing an image_id; generate_resample_row_indices() draws unique image IDs WITH replacement and concatenates ALL of each drawn ID's rows (never splitting a cluster).",
+      "paired_guarantee": "_final_test_common.bootstrap_subset_report() calls generate_resample_row_indices() exactly ONCE per subset, before any per-method loop, and reuses the identical resamples list for every method/metric -- confirmed by source inspection (line ~321), satisfying the 'paired' (same per-iteration draw across methods) requirement.",
+      "toy_sanity_test": "A tiny synthetic test (4 image IDs x 3 rows each, B=5, NOT a rerun of the real 2000-iteration/273,000-row bootstrap) confirmed: (a) each ID's rows are correctly grouped by build_id_to_row_indices, (b) every resampled iteration's row-index array contains each drawn ID's rows as an intact multiple of the cluster size, never split apart."
+    }
+  },
+
+  "protocol_deviations": [
+    {
+      "deviation": "Original full-feature test-cache build (build_final_test_cache.py) failed repeatedly due to storage-quota exhaustion; one resulting corrupted file was deleted with explicit user authorization after independent verification of its corruption.",
+      "impact": "Required designing and verifying a new chunked, score-only storage format before it could be used on the reserved test IDs -- an approach change, not a protocol violation of the approved evaluation plan (same scoring code, same precision, verified equivalent before use)."
+    },
+    {
+      "deviation": "A B=5 'smoke test' of run_final_test_evaluation.py was run locally (not via SLURM) on the REAL test data before submitting the real B=2000 job, to catch integration bugs cheaply.",
+      "impact": "Produced a genuine primary point estimate (0.044707, byte-identical to the final run's) but a statistically meaningless 5-sample confidence interval, which briefly existed on disk before being overwritten by the real run's output at 00:57:17 UTC. No results were reported from the B=5 run."
+    },
+    {
+      "deviation": "The real evaluation job (1493230, B=2000) took 8695.9s (~145 min) for the bootstrap step alone, about 2.1x longer than the preflight's linear-extrapolation estimate (~69 min).",
+      "impact": "The job still completed within its 3-hour SLURM time limit (elapsed 02:25:53 of 03:00:00), so no data or computation was lost, but the preflight's runtime estimate for this scale was a significant underestimate -- flagged as a limitation for future time-limit planning."
+    },
+    {
+      "deviation": "While the real job was running and approaching its time limit, an attempt was made to extend it via `scontrol update JobId=1493230 TimeLimit=12:00:00`.",
+      "impact": "Denied ('Access/permission denied for job 1493230'); verified the time limit was unchanged afterward; the job was left running untouched and completed successfully on its own before the original 3-hour limit was reached."
+    }
+  ],
+
+  "remaining_limitations": [
+    "verify_scores_only_chunk_integrity() (the function actually re-run on every chunk load) does not itself check dtypes, sample uniqueness, or corruption/severity coverage -- those properties are correct today (independently re-verified in this audit) but are not guarded by a standing automated check against a future rebuild.",
+    "The HCE equivalence tolerance (<=3 boundary flips) was never actually exercised -- observed flips were 0 in all 88 checked cells, so the tolerance is principled but untested at its own boundary.",
+    "Checkpoint integrity across the chunk-building stage rests on timestamp bracketing of two independently-motivated hash checks, not a check wrapped directly around that stage.",
+    "The chunked-pipeline equivalence verification is necessarily a proxy, run on detector_val/detector_train (1-3 corruption types, up to 80,000 records) rather than the actual test chunks' 15 corruption types / 228,000 records, because the chunked format is the ONLY version of the clean+unseen test data that exists by design -- there is no parallel full-feature test cache left to diff against directly.",
+    "V2's raw-score cross-run difference varied measurably between the two times this equivalence check was executed (8.26e-05 in an earlier run of this same script; 6.27e-06 and 4.24e-05 in the final run reported here) -- consistent with ordinary GPU nondeterminism, but it means the '1.545e-4' figure cited as a historical ceiling is the maximum observed so far across runs, not a formally proven upper bound."
+  ],
+
+  "files_preserved_unmodified": [
+    "results/failsense/final_test/ (all tables, figures, bootstrap_confidence_intervals.json)",
+    "reports/failsense_final_test_evaluation_summary.json",
+    "reports/failsense_final_test_preflight_summary.json",
+    "reports/checkpoint_hashes_before_final_test.json",
+    ".runtime/detector_cache/diagnostic_seen_corruption_test_cache.npz (the preserved, valid seen-corruption test cache)",
+    ".runtime/detector_cache/final_test_unseen_chunks/ (all 16 chunk files + provenance)"
+  ],
+
+  "files_updated_by_this_audit": [
+    "scripts/verify_chunked_scoring_equivalence.py (extended with AUPRC/AURC/HCE checks)",
+    "reports/failsense_chunked_scoring_equivalence_summary.json (regenerated by the extended script -- a verification artifact, not a final result)",
+    "reports/failsense_final_test_audit.json (this file, newly created)"
+  ]
+}
